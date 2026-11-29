@@ -10,9 +10,9 @@ autonomy_level: 3
 tags: [feature, templates, dx]
 created: "2026-06-22"
 started_at: "2026-06-22"
-updated_at: "2026-09-06"
+updated_at: "2026-11-29"
 id: 6fes83r03rhs
-audited: "2026-09-06"
+audited: "2026-11-29"
 ---
 # Design a selectable template library
 
@@ -227,3 +227,32 @@ format.
 ## Progress Log
 
 - 2026-09-06: automated weekly sweep — steps 1–3 re-verified intact; recorded that step 4's prerequisite `TemplateSource` port has shipped (sibling task completed), leaving a source swap rather than a CLI refactor; flagged the missing acceptance-criteria section.
+
+- 2026-11-29: automated weekly sweep — steps 1–3 re-verified; refreshed drifted line refs; step 4 (repo-local source) still unstarted and `WithTemplateSource` still has no production caller; still no acceptance criteria.
+
+## Sweep verification (2026-11-29)
+
+Automated weekly sweep against `main` @ `998481d`. Steps 1–3 still hold; steps 4–5 are
+still unstarted. Line references from the 2026-09-06 sweep have drifted — current ones:
+
+- `DefaultTemplate` `internal/domain/entity.go:29`; `security` audit entry `:135`;
+  `LookupTemplate` `:231`; `Template` `:252`; `TemplatesFor` `:269`; `TemplateNames`
+  `:278`; `auditSecurityBodyTemplate` `:387`.
+- `completeTemplateNames` is now `internal/cli/completion.go:80`; the residual direct
+  `domain.TemplateNames` reads are at `completion.go:72` and `:82`; `schema <kind>` reads
+  `domain.TemplatesFor` at `internal/cli/schema.go:149`.
+- `WithTemplateSource` is `internal/core/service.go:187` (was `:57–60`), and the repo-less
+  `NewBuiltinTemplateService` seam is at `service.go:493`.
+- `renderTemplate` / `RenderLabels` / `TemplateBody` unchanged at
+  `internal/core/scaffold.go:14/36/44`; `TestTemplates_OnlyDeclaredPlaceholders` unchanged
+  at `internal/domain/template_test.go:75`; `template show --raw` still present.
+
+State of step 4: `core.TemplateSource` and `WithTemplateSource` exist, but nothing outside
+`internal/core` calls `WithTemplateSource` — no repo-local source has been written or wired
+at the composition boundary, and neither `planning/templates/` nor `.tskflwctl/templates/`
+exists. Sibling `template-list-output-modes-and-source-provenance` is still
+`ready-to-start`. The two "Still open" decisions (repo-local location; template file
+format) remain open.
+
+Still no `## Acceptance criteria` section (`task ac` reports none) — flagged again for the
+human, not added here.

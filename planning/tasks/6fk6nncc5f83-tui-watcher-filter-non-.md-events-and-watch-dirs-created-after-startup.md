@@ -10,8 +10,8 @@ priority: low
 autonomy_level: 3
 tags: [tui, watcher, robustness]
 created: "2026-07-05"
-updated_at: "2026-09-13"
-audited: "2026-09-13"
+updated_at: "2026-11-29"
+audited: "2026-11-29"
 ---
 
 # TUI watcher: filter non-.md events and watch dirs created after startup
@@ -70,3 +70,28 @@ cursor-preserved-by-id reload — hence low priority.
 ## Progress log
 
 - 2026-09-13: automated weekly sweep — verified against `main`; the watch-dirs-created-after-startup half has shipped (`reconcile` + parent sentinels), the non-`.md` event filter has not; `effort` → S and `description` narrowed to the remaining half.
+
+- 2026-11-29: automated weekly sweep — `.md` event filter still unshipped (`waitForFS` still discards the event); refreshed line refs and noted that a naive `.md` filter would drop the directory-create events `reconcile` relies on.
+
+## Sweep verification (2026-11-29)
+
+Automated weekly sweep against `main` @ `998481d` (`internal/tui/watch.go` last touched
+2026-10-10). The 2026-09-13 update above still holds:
+
+- **Filtering non-`.md` events — still open.** `waitForFS` (`internal/tui/watch.go:331`)
+  still selects `case _, ok := <-w.fsw.Events:` (`:337`) and discards the event value, so
+  any write on a watched dir, including an editor swap file, produces an `fsEventMsg`.
+- **Watching dirs created after startup — still shipped.** `reconcile` is now at `:90`
+  (was `:87`); `debounceTick` still reconciles after the quiet period (`:361–369`).
+
+Design caveat for whoever picks this up (not decided here): filtering to `*.md` names
+alone would also drop the **directory** create events (e.g. a new `audits/`) that today
+reach `reconcile` via the same unfiltered path — the reconciliation half relies on
+unfiltered events. A filter likely needs to pass `Create` events for directories and
+non-dotfile `.md` names, and still call `reconcile` (or keep doing so on the debounce)
+even when the reload itself is suppressed. The existing `internal/tui/watch_test.go`
+directory-creation cases should stay green under any filter.
+
+The `## Objective` and `## Acceptance criteria` sections still hold unfilled template
+placeholders (`<why / what — one short paragraph>`, `- [ ] <observable outcome>`). That is
+flagged for human scoping and not edited here.

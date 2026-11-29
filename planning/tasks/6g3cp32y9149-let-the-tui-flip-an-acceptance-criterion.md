@@ -10,8 +10,8 @@ priority: medium
 autonomy_level: 3
 tags: [tui, domain, ux]
 created: "2026-08-24"
-updated_at: "2026-10-24"
-audited: "2026-10-04"
+updated_at: "2026-11-29"
+audited: "2026-11-29"
 depends_on: [6gkkzvr92waq, 6gmshzw7we0m, 6gpxh6ncaqpw, 6gq03e44pcyz]
 ---
 # Let the TUI flip an acceptance criterion
@@ -88,3 +88,39 @@ promise or exclusion.
 - [Criterion parsing and tally](../../internal/domain/body.go).
 - [TUI detail and roll-up](../../internal/tui/detail.go).
 - [TUI interaction and refresh contracts](../../docs/architecture/tui.md).
+
+## Sweep verification (2026-11-29)
+
+Automated weekly sweep. Every cited reference was re-checked against `main` @ `998481d`
+and still holds; nothing in the TUI implements criterion writes yet, so no criterion
+is met and none was touched.
+
+- `Service.SetCriterionState` (`internal/core/service_task.go:412`) and
+  `Service.EditCriteria` (`:484`) — verified accurate. Neither is called from
+  `internal/tui` today.
+- Criterion parsing/tally — `domain.SetCriterionState` / `SetCriteriaState`
+  (`internal/domain/body.go:564`, `:581`); the detail roll-up calls
+  `domain.TallyCriteria` (`internal/tui/detail.go:824`). Verified accurate.
+- `theme.CriterionState` lives at `internal/theme/theme.go:146` (package `theme`, not
+  under `internal/tui/`) and is already consumed by `internal/tui/detail.go`. Verified.
+- `domain.CriterionState.NeedsReason` (`internal/domain/resolution.go:100`) is the
+  existing reason-requirement seam the form should defer to, per ADR-0007 decision 1.
+
+### Prerequisite progress (graph state at this sweep)
+
+The body's four prerequisites match `depends_on` exactly. Two have shipped since the
+last audit (2026-10-04):
+
+- ✅ `6gmshzw7we0m` authoring interaction contract — completed 2026-10-18.
+- ✅ `6gpxh6ncaqpw` criterion-section shadowing repair — completed 2026-10-25.
+- ⏳ `6gkkzvr92waq` tracked write/lint policy alignment — `ready-to-start`, eligible.
+- ⏳ `6gq03e44pcyz` unreadable-marker completion guard — `ready-to-start`, eligible.
+
+`task blockers` reports `gate: blocked` (role `candidate`, not eligible) on the two
+open prerequisites. Both edges were added after the 2026-10-04 audit, so this task
+moved from startable to blocked in the interim — the prose already reflects that
+correctly.
+
+## Progress Log
+
+- 2026-11-29: automated weekly sweep — all code refs verified; 2 of 4 prerequisites now completed, gate still blocked on `6gkkzvr92waq` and `6gq03e44pcyz`.
