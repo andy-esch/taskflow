@@ -8,9 +8,9 @@ priority: medium
 autonomy_level: 3
 tags: [planning-model, frontmatter, domain, draft]
 created: "2026-06-12"
-updated_at: "2026-09-06"
+updated_at: "2026-11-29"
 id: 6fbj87001m03
-audited: "2026-09-06"
+audited: "2026-11-29"
 ---
 # Task readiness state (draft vs finalized) in frontmatter
 
@@ -191,3 +191,30 @@ epic), but flagged so it is not mistaken for the live assignment.
 ## Progress Log
 
 - 2026-09-06: automated weekly sweep — still correctly a draft; recorded that ADR-0003 retired the `status == directory` premise two sections depend on, that the four-draft cohort is down to this task alone, and that the `schema` command it forward-references has shipped.
+
+- 2026-11-29: automated weekly sweep — still correctly a draft; refreshed the audit-parser line ref and noted ADR-0007's checkbox+suffix vocabulary as a precedent for Open question 6.
+
+## Sweep verification (2026-11-29)
+
+Automated weekly sweep. Still a DRAFT, still correctly gated on its own Open questions;
+neither acceptance criterion is met and nothing was ticked. The 2026-09-06 sweep notes
+above remain accurate, with these refreshes:
+
+- **Audit-parser precedent moved again.** `parseAuditWithFindings` is now at
+  `internal/store/auditstore.go:226` (was `:205`). The write-boundary unterminated-fence
+  refusal is still in `internal/store/body.go` (`:48–56`). Verified accurate.
+- **Draft cohort unchanged.** Only two files carry the `draft` tag — this task and the
+  completed `6fbj87003e4g-schema-command-for-agent-self-discovery`. This task is still
+  the only live draft.
+- **`internal/domain/fields.go`** (Open question 10) still exists as the field registry.
+- **New precedent for Open question 6 (Section format).** Accepted
+  [ADR-0007](../adrs/0007-planning-state-vocabularies.md) (2026-08-25) now governs closed
+  vocabularies inside a document *body* and how the tool writes them — decision 1 defines
+  criterion state as a checkbox plus an optional `· **deferred|wontfix|tracked|n/a:**`
+  suffix. An Open-questions checklist that the tool counts would be a new body
+  vocabulary in exactly ADR-0007's territory, so whoever de-drafts this should decide
+  whether open questions reuse that checkbox+suffix shape (e.g. a "decided" disposition)
+  or need an ADR-0007 amendment. Not decided here.
+- Today `task ac` enumerates only the two `## Acceptance criteria (draft)` boxes; the ten
+  `## Open questions` checkboxes are not counted as criteria, which is consistent with
+  the completed criterion-section shadowing repair (`6gpxh6ncaqpw`).

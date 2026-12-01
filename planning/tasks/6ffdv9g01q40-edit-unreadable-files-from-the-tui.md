@@ -2,7 +2,7 @@
 schema: 1
 status: ready-to-start
 epic: 18-tui-bubble-tea-interactive-planning-browser
-description: The TUI surfaces malformed files only as a footer count (N unreadable); they are not selectable, so you cannot press E to open one in your editor and fix it. Make them reachable for editing.
+description: Unreadable records show only as TUI counts; make them inspectable and openable in $EDITOR via the local repair capability, not via Location.
 effort: Unknown
 tier: 3
 priority: medium
@@ -10,8 +10,8 @@ autonomy_level: 3
 tags: [tui]
 created: "2026-06-24"
 id: 6ffdv9g01q40
-audited: "2026-09-13"
-updated_at: "2026-10-17"
+audited: "2026-11-29"
+updated_at: "2026-11-29"
 ---
 # Edit unreadable files from the TUI
 
@@ -76,3 +76,38 @@ graph-repair policy changes, or a new machine-output diagnostic format.
 - [TUI asynchronous work and editor handoff](../../docs/architecture/tui.md).
 - [Planning-data capability and identity contracts](../../docs/architecture/planning-data.md).
 - [Portable read contracts](../../internal/core/store.go).
+
+## Sweep verification (2026-11-29)
+
+Automated weekly sweep against `main` @ `998481d`. No acceptance criterion is met — there
+is still no TUI problems list — but the capability this task asks for has partly landed
+underneath it since the last audit (2026-09-13):
+
+- **The local repair handle now exists on the diagnostic.** `core.LoadProblem`
+  (`internal/core/entity_read.go:67`) gained a `LocalPath` field documented as *"an
+  independently optional repair handle for local adapters"*, alongside the rule that
+  *"Location alone never authorizes repair"* (`:50–54`). The local store populates it
+  (`internal/store/entity_read.go:55`, `:140`; `internal/store/danglers.go:64`;
+  `internal/core/service_task.go:329`). That is the "explicit local repair/path
+  capability" this task's second acceptance criterion requires — the open work is wiring
+  it to a selectable diagnostic, not inventing it. Pathless adapters leave it empty, which
+  matches the "pathless adapters still show diagnostics" constraint.
+- **The TUI already has a guarded editor-handoff flow for typed rows**:
+  `resolveLocalPath` / `recheckLocalPath` (`internal/tui/commands.go:23`, `:30`), used by
+  edit/yank in `internal/tui/model.go:1632`, `:1649`, with a stable-ID recheck after the
+  first result. Whether diagnostics reuse this flow (keyed by recovered identity, which
+  `LoadProblem` may lack) or read `LoadProblem.LocalPath` directly is the design question
+  now — left for the implementer.
+- **Surfaces still count-only.** The dashboard still reads
+  `"%d unreadable planning record(s) (run lint)"` (`internal/tui/dashboard.go:243`) —
+  the CLI-only repair hint the Scope section wants replaced. Thread read problems are a
+  separate `core.ThreadReadProblem` channel (`internal/tui/thread_projection.go:18`)
+  shown as a count in `internal/tui/view.go:225`, `:553`. The TUI holds
+  `problems []core.LoadProblem` per entity list (`internal/tui/entity.go:197`).
+
+`effort` left as `Unknown`: the capability landing shrinks the design surface, but the
+multi-kind coverage and stale-selection criteria are unchanged.
+
+## Progress Log
+
+- 2026-11-29: automated weekly sweep — `LoadProblem.LocalPath` repair handle has shipped; TUI still exposes problems only as counts; description tightened to ≤150 chars.
