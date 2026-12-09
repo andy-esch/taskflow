@@ -11,7 +11,9 @@ autonomy_level: 3
 tags: [audit, store, robustness]
 created: "2026-09-05"
 depends_on: [6ghht05bzxkk]
-updated_at: "2026-10-09"
+updated_at: "2026-12-06"
+audited: "2026-12-06"
+audit_sources: [2026-12-06-weekly-task-sweep]
 ---
 
 # Close the remaining audit body write-guard gaps
@@ -80,3 +82,33 @@ Pin preview body/count agreement, source drift and hostile selectors, plus
 concurrent changes between commit and rendering. This is a pre-existing receipt
 gap, not a bypass of the new settlement decision. Safe note rendering itself is
 fixed in [the settlement-policy review](../audits/6gj5ct38xq4t-2026-10-09-audit-parsed-settlement-implementation-codex.md).
+
+## Sweep verification (2026-12-06)
+
+Automated weekly sweep against `main` @ 432b8a9. This task is `next-up`, but its
+`## Objective` and `## Acceptance criteria` are still the unfilled template placeholders
+(`<why / what — one short paragraph>`, `- [ ] <observable outcome>`). Nothing was
+ticked, and the placeholders were left alone because writing the criteria would set
+scope. A human should run the scope pass before anyone picks this up. Every gap the
+description and the 2026-10-08/09 notes record still reproduces in code:
+
+- **`audit new --body` skips the near-miss guard.** `Service.NewAudit`
+  (`internal/core/service_audit.go:24`) passes a supplied body straight to
+  `FS.CreateAudit` (`internal/store/create.go:324`). `NearMissWriteError` is applied only
+  on append (`internal/store/body.go:124`) and whole-file edit
+  (`internal/store/edit.go:320`). Verified.
+- **EditAudit still discards the original split error.** `FS.EditAudit`
+  (`internal/store/edit.go:288`) does `_, origBody, _ := splitFrontmatterStrict(orig)`
+  (`:304`). If the stored file does not split, `origBody` is empty and every existing
+  near-miss header counts as "introduced", so the edit is refused for drift it did not
+  introduce. Verified.
+- **The post-edit lint route is still label-addressed.** The edit command calls
+  `LintAudits(slug)` with the original selector (`internal/cli/audit.go:673`). Verified.
+- **The `audit finding` receipt still does a second read by label.** After the guarded
+  `EditFinding`, it calls `ShowAudit(a.Slug)` (`internal/cli/audit.go:294`). Verified.
+- The gate has been clear since the settlement-policy prerequisite (`6ghht05bzxkk`)
+  completed on 2026-10-09.
+
+## Progress Log
+
+- 2026-12-06: automated weekly sweep — all four recorded gaps still reproduce in code; the Objective and acceptance criteria are still template placeholders on a next-up task, so a human scope pass is needed.
