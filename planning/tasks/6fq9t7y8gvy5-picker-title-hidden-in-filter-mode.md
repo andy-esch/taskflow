@@ -10,9 +10,9 @@ priority: low
 autonomy_level: 3
 tags: [cli, prompt]
 created: "2026-07-18"
-updated_at: "2026-09-20"
-audited: "2026-09-20"
-audit_sources: [2026-09-20-weekly-task-sweep]
+updated_at: "2026-12-13"
+audited: "2026-12-13"
+audit_sources: [2026-09-20-weekly-task-sweep, 2026-12-13-weekly-task-sweep]
 ---
 # Picker title hidden in filter mode
 
@@ -88,3 +88,25 @@ research), and none of the three boxes is demonstrably met.
 ## Progress Log
 
 - 2026-09-20: automated weekly sweep — bug partially fixed as a side effect of 490d6a6 (filtering now only at 8+ options), so it survives only for long pickers; corrected the task.go line reference and noted SelectOne is now a ttyPrompter method.
+
+## Sweep verification (2026-12-13)
+
+Automated weekly sweep re-read this task against `internal/cli/prompt` and `internal/cli` at
+`d541154`. **Bug unchanged**: `(p ttyPrompter) SelectOne` (`internal/cli/prompt/tty.go:80`)
+still sets `Title(title)` then `Filtering(filtering)` (`:94`/`:96`), with filtering on for
+`n >= selectFilterMin` (`:56`, `selectLayout` at `:72`). No commit has touched
+`internal/cli/prompt` since 2026-09-20 except a docs merge.
+
+**Picker call sites re-anchored (2026-12-13).** `fillSelect` → `internal/cli/fill.go:35`.
+Call sites: `task.go:137` (epic, verified accurate), `edit.go:50` (verified accurate),
+`audit.go:610` and `audit.go:653` (were `:473`/`:516`), `research.go:114` (was `:115`).
+Not listed before: `task.go:878` and `task.go:972` (lifecycle verbs' bulk task pickers) and
+`resolveOne` (`fill.go:184`), which routes the bare `<noun> show` / `task set` /
+`task append` pickers through `fillSelect` — with ~86 pending tasks, every one of those
+crosses the 8-option threshold and renders unlabeled.
+
+**Dependency note.** The prompt library is now `charm.land/huh/v2 v2.0.3` (`go.mod:10`); any
+"keep the title visible in filter mode" option should be checked against the v2 API rather
+than the v1 docs the original Notes assumed.
+
+- 2026-12-13: automated weekly sweep — bug unchanged; re-anchored audit/research call sites and added the lifecycle and resolveOne pickers to the affected set; noted huh is now v2.

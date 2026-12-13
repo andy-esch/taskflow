@@ -10,10 +10,10 @@ priority: medium
 autonomy_level: 3
 tags: [validation, schema, adr]
 created: "2026-07-07"
-updated_at: "2026-10-12"
+updated_at: "2026-12-13"
 started_at: "2026-08-23"
-audit_sources: [2026-09-07-arch-data-model-and-storage, 2026-09-20-weekly-task-sweep, 2026-10-12-arch-machine-contract]
-audited: "2026-09-20"
+audit_sources: [2026-09-07-arch-data-model-and-storage, 2026-09-20-weekly-task-sweep, 2026-10-12-arch-machine-contract, 2026-12-13-weekly-task-sweep]
+audited: "2026-12-13"
 ---
 # ADR — declared frontmatter-schema contract: close the policy questions
 
@@ -360,3 +360,30 @@ side — and the park decision — remain open exactly as drafted.
 - 2026-09-20: automated weekly sweep — survey untouched; flagged that §E's "ADR-0005" number is now taken (next free is 0009) and that ADR-0008 settles Q10's envelope half; all prior-art citations re-verified.
 
 Cross-referenced (PARTIAL, not a handoff) by audit 2026-10-12-arch-machine-contract: H1. That finding concerns the *wire* JSON Schema, which ADR-0008 §2 holds separate from the on-disk `schema:` key this task governs — so H1 stays open. The overlap is the source of truth: if this ADR lands one declared registry, it is the natural origin for the `x-taskflow-vocabulary` annotations H1 proposes, and Q2 (unknown/custom fields) is the same question H1 asks about unknown vocabulary *values*.
+
+## Sweep verification (2026-12-13)
+
+Automated weekly sweep re-read this survey against `internal/domain`, `internal/store` and
+`planning/adrs/` at `d541154`. The survey is untouched — every box is still Andy's to tick.
+
+**§E lean still holds.** `planning/adrs/` still ends at 0008; the next free number remains
+**0009**. The downstream "ADR-0005" references in `6fmvcgpkyh3e` are still unrenumbered.
+
+**Prior-art citations re-anchored (2026-12-13)** — symbols unchanged, line numbers drifted:
+
+- `domain.LintTask` → `internal/domain/lint.go:87` — verified accurate.
+- `domain.MissingIDIssue` → `internal/domain/lint.go:160` (was `:161`).
+- `store.parseTask` → `internal/store/fsstore.go:399` (was `:296`).
+- Q9/M3 three-shape divergence still holds: task typed table `internal/domain/fields.go:24`
+  (verified accurate); epic map literal `knownEpicFields` at `internal/domain/epic.go:105`
+  and the hardcoded list predicate `IsEpicListField` at `:129` (were `:106`/`:130`); research
+  derived from the Descriptor via `knownResearchFields` at `internal/domain/research.go:65`
+  (was `:81`).
+
+**Graph position.** `gate: clear`, `role: queued`, eligible. Two tasks now hold hard
+`depends_on` edges on this ADR — `6g7f0tqgftg3` (enforce reserved document schema versions)
+and `6gcqz5b0j0dg` (stable lint kinds) — so closing it unblocks real work. The alias-lint
+task `6fmvcgpkyh3e` is gated on it in prose only (no edge); surfaced in the sweep PR, edge
+left untouched.
+
+- 2026-12-13: automated weekly sweep — survey untouched; ADR 0009 lean still holds; re-anchored three drifted prior-art line refs; noted two hard dependents now wait on this ADR.
