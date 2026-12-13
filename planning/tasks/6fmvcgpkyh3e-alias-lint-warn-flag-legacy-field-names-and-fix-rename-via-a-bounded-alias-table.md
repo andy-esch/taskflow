@@ -10,9 +10,9 @@ priority: medium
 autonomy_level: 3
 tags: [lint, schema, frontmatter, core]
 created: "2026-07-10"
-updated_at: "2026-09-20"
-audited: "2026-09-20"
-audit_sources: [2026-09-20-weekly-task-sweep]
+updated_at: "2026-12-13"
+audited: "2026-12-13"
+audit_sources: [2026-09-20-weekly-task-sweep, 2026-12-13-weekly-task-sweep]
 ---
 # Alias lint-warn: flag legacy field names + `--fix` rename via a bounded alias table
 
@@ -136,3 +136,32 @@ be re-picked (next free: 0009).
 ## Progress Log
 
 - 2026-09-20: automated weekly sweep — gap re-confirmed (no alias code exists); Service.Lint reference corrected 216→450; audit-lint roster task now completed, so the raw-key path should serve the already-unified roster; flagged the ADR-0005 number collision.
+
+## Sweep verification (2026-12-13)
+
+Automated weekly sweep re-read this task against `internal/domain`, `internal/core` and
+`internal/store` at `d541154`. **The gap is still real**: `grep` for `fieldAliases`,
+`AliasFor`, `AliasIssues` and `deprecated_date` across non-test `internal/**/*.go` returns
+nothing.
+
+> **Update 2026-12-13 — `Service.Lint` moved and now has a dedicated read port.**
+> `Service.Lint` is at `internal/core/service.go:711` (was `:450`; originally `:216`). It no
+> longer calls `ListTasksWithBodies()` / `ListEpics()` directly: it reads through a
+> lint-specific port, `ReadLintTasks()` / `ReadLintEpics()` (`internal/core/lint_source.go:18`,
+> adapted in `internal/store/lintsource.go:12`), returning `LoadedRecord[TaskWithBody]`
+> (`internal/core/store.go:358`: parsed `Task` + `Body`, no raw keys). The premise still
+> holds — raw frontmatter keys are not reachable from the reporter — but that lint-only port
+> is now the obvious seam for proposed-change option 1 (carry `RawKeys` off the store read)
+> without widening the general task-read port. Doc comment now also lists audits in the
+> roster.
+
+**Other refs re-anchored (2026-12-13):** `Service.LintAudits` → `internal/core/finding.go:356`
+(was `:330`); `fixFrontmatterText` → `internal/store/fix.go:373` (was `:324`, still a raw
+`key: value` text walk); `KnownTaskField` → `internal/domain/fields.go:83`.
+
+**Graph note.** This task says "gated on ADR-0005" (i.e. the frontmatter-schema ADR
+`6fkkz41cax80`) but carries no `depends_on` edge, so the graph reports `gate: clear`,
+`role: candidate`, eligible, and it appears in `task list --unblocked`. Surfaced in the sweep
+PR as a possible missing edge; `depends_on` left untouched.
+
+- 2026-12-13: automated weekly sweep — gap re-confirmed; Service.Lint now at service.go:711 behind a dedicated ReadLintTasks port (natural raw-key seam); refs re-anchored; prose-only ADR gate flagged as a possible missing depends_on edge.
