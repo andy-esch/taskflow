@@ -11,3 +11,4 @@ Format: `YYYY-MM-DD · <routine or lens> · <one line: what was checked, why it 
 ---
 
 <!-- entries below -->
+2026-12-14 · arch-failure-and-recovery (backpressure triage) · 10/10 open audits, so no new audit; re-verified the 13 open findings in the 3 oldest (2026-10-26-arch-hexagonal-boundaries, 2026-10-27-adapter-hygiene, 2026-10-30-simplification) — all still live at HEAD (only go.mod changed since the 2026-11-24 triage), no new task owns any, so nothing tracked or closed
