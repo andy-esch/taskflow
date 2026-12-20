@@ -10,9 +10,9 @@ priority: medium
 autonomy_level: 3
 tags: [cli, agents, ux, dx]
 created: "2026-07-16"
-updated_at: "2026-09-20"
-audited: "2026-09-20"
-audit_sources: [2026-09-20-weekly-task-sweep]
+updated_at: "2026-12-20"
+audited: "2026-12-20"
+audit_sources: [2026-09-20-weekly-task-sweep, 2026-12-20-weekly-task-sweep]
 ---
 > ⚠️ **Spun off 2026-07-16** from
 > [structure-aware-body-mutation-and-metadata-reads](6fpfcecdymca-structure-aware-body-mutation-and-metadata-reads.md)
@@ -140,3 +140,40 @@ corpus". Counted across `planning/tasks/` at `934e1cf`:
 ## Progress Log
 
 - 2026-09-20: automated weekly sweep — feature still unbuilt, all design-note references re-verified; corpus recount inverts the shape assumption (## Progress Log 21 files vs ## Progress (date) 7), recorded as a Lean under the blocking decision.
+
+- 2026-12-20: automated weekly sweep — still unbuilt; design-note refs moved; corpus recount now favours ## Progress Log by 46 files to 6; this sweep's own progress entries show the structure-blind append problem.
+
+## Sweep refresh (2026-12-20)
+
+**Still unbuilt — verified accurate (2026-12-20).** `tskflwctl task --help` lists
+`ac`, `append`, … with no `log`. `task append --help` still says it appends "to the
+end of a task's body".
+
+> **Update 2026-12-20** to the 2026-09-20 design-note references:
+>
+> - `FS.EditBody` → now `internal/store/body.go:146` (was :134); its signature now
+>   takes a `core.TaskMutationTarget` rather than a slug. That is the
+>   identity-pinned write target `task log` must use.
+> - `domain.Section` → still `internal/domain/body.go:216`; `UnterminatedFence` still
+>   `:173`; `scanAcceptanceCheckboxes` → `:250` (was :251).
+> - Injected clock: `s.now()` is still the idiom, now at
+>   `internal/core/dependency_operations.go:143`, `dependency_repair.go:631`, and
+>   `finding.go:242`/`:315`.
+
+> **Update 2026-12-20** to the corpus recount: across `planning/tasks/` (all statuses)
+> there are now **46** files with `## Progress Log`, **21** with `## Implementation
+> progress`, and **6** with `## Progress (YYYY-MM-DD)`. The single-section shape has
+> pulled further ahead. The two caveats in the 2026-09-20 Lean (a third header spelling
+> and split entry formats) still apply. AC 1's box stays unticked; this is still the
+> human's decision.
+
+**Fresh dogfood evidence.** The weekly sweep routine adds its progress entry with
+`task append`. That works only when `## Progress Log` happens to be the last section.
+On `6fkkz41cax80` a later cross-reference paragraph follows the Progress Log, so this
+sweep had to put its dated line inside its own section instead. Each automated run
+shows the duplicate-or-misplaced-entry problem from the Objective again.
+
+**Dependency state (2026-12-20).** `role: candidate`, `gate: clear`, `eligible: true`.
+Directly gates `make-body-mutation-receipts-compact-and-add-a-task-brief-read`. The
+description's "blocked on choosing the canonical progress-section shape" is a design
+gate, not a graph edge, and is still accurate.
