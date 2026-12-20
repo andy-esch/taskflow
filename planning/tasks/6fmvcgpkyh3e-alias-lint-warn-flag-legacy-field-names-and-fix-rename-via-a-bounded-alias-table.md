@@ -3,16 +3,16 @@ schema: 1
 id: 6fmvcgpkyh3e
 status: ready-to-start
 epic: 26-frontmatter-schema-declared-validation-contract
-description: Flag legacy frontmatter keys (deprecated_date to deprecated_at) in lint and rename them under --fix from a frozen alias table; needs a raw-keys lint path.
+description: Flag legacy frontmatter keys (deprecated_date→deprecated_at) in lint and rename them under --fix from a frozen alias table via a raw-keys lint path.
 effort: Unknown
 tier: 3
 priority: medium
 autonomy_level: 3
 tags: [lint, schema, frontmatter, core]
 created: "2026-07-10"
-updated_at: "2026-09-20"
-audited: "2026-09-20"
-audit_sources: [2026-09-20-weekly-task-sweep]
+updated_at: "2026-12-20"
+audited: "2026-12-20"
+audit_sources: [2026-09-20-weekly-task-sweep, 2026-12-20-weekly-task-sweep]
 ---
 # Alias lint-warn: flag legacy field names + `--fix` rename via a bounded alias table
 
@@ -136,3 +136,36 @@ be re-picked (next free: 0009).
 ## Progress Log
 
 - 2026-09-20: automated weekly sweep — gap re-confirmed (no alias code exists); Service.Lint reference corrected 216→450; audit-lint roster task now completed, so the raw-key path should serve the already-unified roster; flagged the ADR-0005 number collision.
+
+- 2026-12-20: automated weekly sweep — gap re-confirmed (still no alias code); Service.Lint/LintAudits/fixFrontmatterText refs moved; Lint now reads through a dedicated lint-read port; prose says gated on the schema ADR but no depends_on edge exists.
+
+## Sweep refresh (2026-12-20)
+
+**The gap is unchanged — verified accurate (2026-12-20).** `grep` for `fieldAliases`,
+`AliasFor`, `AliasIssues`, and `deprecated_date` across non-test `internal/**/*.go`
+still returns nothing; a legacy key still sails through lint silently.
+`KnownTaskField` is at `internal/domain/fields.go:83`.
+
+> **Update 2026-12-20** to the 2026-09-20 sweep's references:
+>
+> - `Service.Lint` → now `internal/core/service.go:711` (was :450). Its doc comment now
+>   covers "task, epic, research, audit, and Thread documents plus repository-global
+>   task-graph and cross-kind identity integrity".
+> - `Service.LintAudits` → now `internal/core/finding.go:356` (was :330).
+> - `fixFrontmatterText` → now `internal/store/fix.go:373` (was :324); still walks raw
+>   `key: value` lines, so step 4's text-level rename is still the right place.
+
+**Framing note for step 2 (raw-key surfacing).** `Service.Lint` no longer reads
+through general `ListTasksWithBodies()` / `ListEpics()`. It now goes through a
+dedicated lint capability, `s.lintReads.ReadLintTasks()` / `ReadLintEpics()`, and
+fails closed when that capability is nil. That port is the natural seam for the first
+candidate shape ("carry `RawKeys` off the store read"): raw keys can be added to
+lint-only reads without widening the general read model. Both candidate shapes are
+still open; this is input for review, not a choice.
+
+**Graph observation.** The task says "Gated on ADR-0005" (meaning the frontmatter-schema
+policy ADR in `6fkkz41cax80`) in four places, but has **no `depends_on` edge** to that
+task. The graph reports `role: candidate`, `gate: clear`, `eligible: true`, and it shows
+in `task list --unblocked`. Prose and graph disagree. A human should either add the
+edge (`task depend add`) or state that the "Severity — sidestep Q6" approach makes the
+gate advisory. Not changed by this sweep.

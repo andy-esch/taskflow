@@ -10,10 +10,10 @@ priority: medium
 autonomy_level: 3
 tags: [validation, schema, adr]
 created: "2026-07-07"
-updated_at: "2026-10-12"
+updated_at: "2026-12-20"
 started_at: "2026-08-23"
-audit_sources: [2026-09-07-arch-data-model-and-storage, 2026-09-20-weekly-task-sweep, 2026-10-12-arch-machine-contract]
-audited: "2026-09-20"
+audit_sources: [2026-09-07-arch-data-model-and-storage, 2026-09-20-weekly-task-sweep, 2026-10-12-arch-machine-contract, 2026-12-20-weekly-task-sweep]
+audited: "2026-12-20"
 ---
 # ADR — declared frontmatter-schema contract: close the policy questions
 
@@ -360,3 +360,36 @@ side — and the park decision — remain open exactly as drafted.
 - 2026-09-20: automated weekly sweep — survey untouched; flagged that §E's "ADR-0005" number is now taken (next free is 0009) and that ADR-0008 settles Q10's envelope half; all prior-art citations re-verified.
 
 Cross-referenced (PARTIAL, not a handoff) by audit 2026-10-12-arch-machine-contract: H1. That finding concerns the *wire* JSON Schema, which ADR-0008 §2 holds separate from the on-disk `schema:` key this task governs — so H1 stays open. The overlap is the source of truth: if this ADR lands one declared registry, it is the natural origin for the `x-taskflow-vocabulary` annotations H1 proposes, and Q2 (unknown/custom fields) is the same question H1 asks about unknown vocabulary *values*.
+
+## Sweep refresh (2026-12-20)
+
+2026-12-20: automated weekly sweep — survey still untouched (every box is Andy's); prior-art line refs drifted; Q7's ARCHITECTURE.md half of the uniqueness claim is gone, the diagnostic half remains.
+
+> **Update 2026-12-20** to the 2026-09-20 sweep's prior-art list: all symbols still
+> exist, several moved.
+>
+> - `domain.LintTask` → still `internal/domain/lint.go:87`.
+> - `domain.MissingIDIssue` → now `internal/domain/lint.go:160` (was :161).
+> - `store.parseTask` → now `internal/store/fsstore.go:399` (was :296).
+> - Epic known fields → now `internal/domain/epic.go:105` (map literal) and `:129`
+>   (`IsEpicListField` hardcoded predicate) (was :106, :130).
+> - Research known fields → now `internal/domain/research.go:65`, derived from
+>   `AuthoringFields("research")` (the entity registry) rather than a bare
+>   `Descriptor` read. M3's three-shapes observation still holds.
+
+> **Update 2026-12-20** to the Q7 note: the "globally unique" claim is no longer in
+> `docs/ARCHITECTURE.md` (it was split into focused guides on 2026-10-13 and no
+> guide under `docs/architecture/` repeats it), but the user-facing diagnostic still
+> says it — `internal/core/lint_source.go:25`: "task and Thread identities must be
+> globally unique". So the per-kind vs space-wide decision is still open and still
+> has one misleading surface, not two.
+
+**§E remains stale.** The next free ADR number is still **0009** (`planning/adrs/`
+tops out at 0008). The alias-lint task `6fmvcgpkyh3e` still cites this ADR as
+"ADR-0005".
+
+**Dependency state (2026-12-20).** `gate: clear`, `eligible: true`, `role: queued`.
+Directly gates `enforce-reserved-document-schema-versions-across-entity-writers`.
+Note that `alias-lint-warn-…` and `give-lint-diagnostics-stable-kinds-and-repair-applicability`
+both describe themselves as sequenced behind this ADR; only the latter has a
+`depends_on` edge to it.

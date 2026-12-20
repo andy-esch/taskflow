@@ -10,9 +10,10 @@ priority: high
 autonomy_level: 2
 tags: [tui, ux, navigation, information-architecture, research, design]
 created: "2026-09-10"
-updated_at: "2026-10-18"
+updated_at: "2026-12-20"
 depends_on: [6g86c7y6hn41]
-audited: "2026-10-18"
+audited: "2026-12-20"
+audit_sources: [2026-12-20-weekly-task-sweep]
 ---
 # Reassess TUI navigation and information architecture at current scale
 
@@ -127,3 +128,34 @@ The single `depends_on` edge (`6g86c7y6hn41`, the one-hop focus subgraph mode) i
 `completed` with 6/6 criteria met, so nothing gates this task any more. Three
 tier-2/high TUI tasks now wait on it — `add-a-reusable-back-action-for-tui-entity-navigation`
 names it directly in `depends_on`. This is the head of the TUI navigation queue.
+
+## Sweep refresh (2026-12-20)
+
+2026-12-20: automated weekly sweep — premise and evidence still hold; four line refs drifted; TUI gained staged creation forms the AC 1 inventory must now cover.
+
+**Verified accurate (2026-12-20), with drifted line numbers.**
+
+- The `?` overlay is still titled `Keys` from a single key-reference heading — now
+  `internal/tui/help.go:308` (was :307); `internal/tui/model_test.go:1338` still
+  asserts the title.
+- The stale-result handler under "Lifecycle feedback evidence" is unchanged in
+  behaviour — now `internal/tui/model.go:480-494` (was :448-460): it compares `kind`,
+  `selectedRef()`, and `loadGen`, reloads on a possibly committed write, and never
+  applies the old result's flash/editor state.
+- All cross-referenced task/thread/audit links under "Related" still resolve.
+
+**New surface since the last audit — staged creation forms.** Between 2026-10-22 and
+2026-10-24, `internal/tui/` gained guarded staged creation forms for tasks, epics,
+audits, research, and empty Threads (commits `d3b53ff`, `68b29a1`, `7300ef1`,
+`f3979b0`, `02608ca`; host contracts centralised in `0962cfb`). These are new
+modal/overlay states with their own entry, cancel, and result-feedback paths, so
+AC 1's "overlays ... inconsistent retreat behavior" inventory and the "consequential
+mutation feedback" design note now have more ground to cover than when this task was
+written. Scope deliberately left unchanged.
+
+**Dependency state (2026-12-20).** `gate: clear`, `eligible: true`, `role: queued`;
+appears in `task list --unblocked`. Still the head of the TUI navigation queue: it
+directly gates `add-a-reusable-back-action-for-tui-entity-navigation`,
+`define-consistent-action-targets-for-structured-tui-detail-selections`, and
+`make-alternate-tui-views-and-thread-identity-discoverable`, and transitively
+`refresh-the-threads-demo-after-the-tui-navigation-redesign`.
