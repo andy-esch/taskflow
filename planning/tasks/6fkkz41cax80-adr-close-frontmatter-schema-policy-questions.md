@@ -10,10 +10,10 @@ priority: medium
 autonomy_level: 3
 tags: [validation, schema, adr]
 created: "2026-07-07"
-updated_at: "2026-10-12"
+updated_at: "2026-12-27"
 started_at: "2026-08-23"
-audit_sources: [2026-09-07-arch-data-model-and-storage, 2026-09-20-weekly-task-sweep, 2026-10-12-arch-machine-contract]
-audited: "2026-09-20"
+audit_sources: [2026-09-07-arch-data-model-and-storage, 2026-09-20-weekly-task-sweep, 2026-10-12-arch-machine-contract, 2026-12-27-weekly-task-sweep]
+audited: "2026-12-27"
 ---
 # ADR — declared frontmatter-schema contract: close the policy questions
 
@@ -360,3 +360,10 @@ side — and the park decision — remain open exactly as drafted.
 - 2026-09-20: automated weekly sweep — survey untouched; flagged that §E's "ADR-0005" number is now taken (next free is 0009) and that ADR-0008 settles Q10's envelope half; all prior-art citations re-verified.
 
 Cross-referenced (PARTIAL, not a handoff) by audit 2026-10-12-arch-machine-contract: H1. That finding concerns the *wire* JSON Schema, which ADR-0008 §2 holds separate from the on-disk `schema:` key this task governs — so H1 stays open. The overlap is the source of truth: if this ADR lands one declared registry, it is the natural origin for the `x-taskflow-vocabulary` annotations H1 proposes, and Q2 (unknown/custom fields) is the same question H1 asks about unknown vocabulary *values*.
+
+- 2026-12-27: automated weekly sweep — survey still untouched (every box still unticked); prior-art line drift re-pointed; an `advisory` lint severity shipped after the last sweep, so Q6's "keep binary" option no longer describes current behaviour.
+  - **Prior-art references (verified 2026-12-27):** `domain.LintTask` still `internal/domain/lint.go:87`; `domain.MissingIDIssue` `:161` → `:160`; `store.parseTask` `internal/store/fsstore.go:296` → `:399`. M3's three-shape divergence (Q9 input) still holds, with drift: task `taskFields` typed table `internal/domain/fields.go:24`; epic `knownEpicFields` map `internal/domain/epic.go:106` → `:105` and `IsEpicListField` predicate `:130` → `:129`; research `knownResearchFields`, built from the Descriptor, `internal/domain/research.go:81` → `:65`.
+  - **Q6 framing shift.** `domain.IssueSeverity` / `IssueAdvisory` (`internal/domain/lint.go:30-47`) landed around 2026-10-11: one non-blocking `advisory` level, omitted for ordinary errors to keep the wire shape. Core emits it for legacy `depends_on` guidance (`internal/core/service.go:1026`), and `internal/wire/wire.go:214` documents `severity: "advisory"` in the machine contract. Lint is therefore no longer strictly binary. **Lean:** Q6 is really "extend the existing optional severity field (e.g. add `warn`/`info`) or stop at `advisory`", not "binary vs three levels". Box left unticked.
+  - **§E unchanged:** the highest number in `planning/adrs/` is still 0008, so the next free number is still **0009** (see the 2026-09-20 note).
+  - **Graph:** `gate: clear`, `eligible: true`, `role: queued`. Two tasks are `gate: blocked` on this one: `enforce-reserved-document-schema-versions-across-entity-writers` and `give-lint-diagnostics-stable-kinds-and-repair-applicability`. The alias-lint task `6fmvcgpkyh3e` calls itself gated on this ADR but has no `depends_on` edge.
+  - **Lifecycle oddity:** frontmatter has `started_at: "2026-08-23"` while `status` is `next-up`, so the task was started and later moved back. Not changed here.
