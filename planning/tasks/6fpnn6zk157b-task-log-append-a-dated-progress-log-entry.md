@@ -10,9 +10,9 @@ priority: medium
 autonomy_level: 3
 tags: [cli, agents, ux, dx]
 created: "2026-07-16"
-updated_at: "2026-12-20"
-audited: "2026-12-20"
-audit_sources: [2026-09-20-weekly-task-sweep, 2026-12-13-weekly-task-sweep, 2026-12-20-weekly-task-sweep]
+updated_at: "2026-12-27"
+audited: "2026-12-27"
+audit_sources: [2026-09-20-weekly-task-sweep, 2026-12-13-weekly-task-sweep, 2026-12-20-weekly-task-sweep, 2026-12-27-weekly-task-sweep]
 ---
 > ⚠️ **Spun off 2026-07-16** from
 > [structure-aware-body-mutation-and-metadata-reads](6fpfcecdymca-structure-aware-body-mutation-and-metadata-reads.md)
@@ -170,3 +170,8 @@ and `UnterminatedFence` → `:173` (verified accurate); `scanAcceptanceCheckboxe
 - 2026-12-13: automated weekly sweep — still unbuilt; design refs re-anchored; corpus recount (Progress Log 46 / Implementation progress 21 / dated 6) strengthens the AC #1 lean; noted 6gppr2kk1thc now depends on this.
 - 2026-12-20: automated weekly sweep — `FS.EditBody` now takes a `core.TaskMutationTarget`
   rather than a slug; that is the identity-pinned write target `task log` must use.
+- 2026-12-27: automated weekly sweep — still unbuilt (`task --help` has no `log`); design-note references re-verified with line drift; corpus recount strengthens the `## Progress Log` lean; the duplicate-header defect has now reproduced in two live task files.
+  - **References (verified 2026-12-27):** `FS.EditBody` moved `internal/store/body.go:134` → `:146`; `domain.Section` still `internal/domain/body.go:216`; `scanAcceptanceCheckboxes` `:251` → `:250`; `UnterminatedFence` still `:173`. Injected-clock call sites moved: `s.now()` at `internal/core/dependency_operations.go:143`, `dependency_repair.go:631`, `finding.go:242`.
+  - **Corpus recount (2026-12-27, `planning/tasks/`):** `## Progress Log` 46 files (was 21), `## Implementation progress` 21 (was 19), `## Progress (YYYY-MM-DD)` 6 (was 7). Weekly sweeps also add `## Sweep verification (…)` (32 files) / `## Sweep refresh (…)` (9) headings, which any section detector must not mistake for the progress target. **Lean (AC #1), reinforced:** target `## Progress Log` with dated bullets; AC #1 stays unticked — the decision is the human's.
+  - **The Objective's defect is live, not hypothetical.** `6g63jj1dh0sb-unify-the-three-divergent-writefileatomic-implementations` and `6g7wsr8yvt1a-define-the-next-shared-entity-integrity-foundations` each now carry two `## Progress Log` headings, both introduced by the 2026-11-22 weekly sweep's `task append` calls. That is the exact duplicate-header outcome this task exists to prevent; the two files were left as-is.
+  - **Downstream:** `make-body-mutation-receipts-compact-and-add-a-task-brief-read` depends on this task and is `gate: blocked` on it. This task itself is `gate: clear` / `eligible: true`; the "blocked" in its description is a design decision, not a graph edge.
