@@ -65,6 +65,9 @@ Initializing a planning repo, linking implementation repos, renaming labels, del
 
 ## Progress Log
 
+- 2026-10-25: automated weekly sweep — the Scope line's reuse route is available:
+  `core.SpaceRegistryService` already exposes `Add`, `RegisterInitialized` and `Forget`
+  over the consumer-owned `SpaceRegistryStore` port.
 - 2026-11-01: automated weekly sweep — all four cited refs verified accurate
   (`internal/core/space_registry.go`, `internal/tui/atlas.go`,
   `internal/tui/model.go`, the authoring Thread); no register/forget action

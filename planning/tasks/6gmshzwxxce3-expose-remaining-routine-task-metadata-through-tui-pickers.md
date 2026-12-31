@@ -75,4 +75,9 @@ created; the body never claimed it was blocked, so there is no prose drift.
 
 ## Progress Log
 
+- 2026-10-25: automated weekly sweep — AC 2's field meanings already come from
+  `domain.AuthoringFields` through `fieldDescs("task")` (`internal/tui/edit.go`), so no new
+  descriptor array is needed; `SetSelectedTaskFields` / `SetSelectedEpicFields` are the
+  selected-intent precedents for AC 3. The 2026-12-06 epic-reference finding above still
+  applies to epic reassignment.
 - 2026-12-06: automated weekly sweep — gate clear since 2026-10-18; the autonomy selector now exists for creation; epic reassignment still lacks a selected-epic write seam comparable to `NewTaskForSelectedEpic`.

@@ -87,4 +87,10 @@ claimed to be blocked, so there is no prose/graph contradiction to correct.
 
 ## Progress log
 
+- 2026-10-25: automated weekly sweep — the guarded-snapshot half of AC 3 is already in
+  place: `userconfig.ForgetSpace` locks and selects from one snapshot. That protects the
+  receipt from racing a second read; it compares nothing with what the UI confirmed, so the
+  comparison input is the missing half. Consider shaping it as the registry's member of
+  core's selected-identity mutation family (`*MutationTarget`) rather than a one-off
+  parameter; the ACs permit either.
 - 2026-11-15: automated weekly sweep — first audit; premise fully verified against `5513c3d` (label-only `Forget` at all three layers, no expected-registration evidence anywhere in the port), and the prerequisite contract task is now completed so the gate is clear.
