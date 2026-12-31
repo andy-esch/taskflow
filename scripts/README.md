@@ -84,6 +84,13 @@ The source checkout still needs a handoff freeze. A filesystem copy cannot make 
 working tree transactionally atomic, and the source-hash guard cannot coordinate with an editor that
 ignores it. The helper detects ordinary drift and fails closed; it is not a repository lock.
 
+## Routine pull requests
+
+`routine-pr.py` keeps one open PR per scheduled routine, found by its `routine:<name>` label.
+[`routines/OPEN-PR.md`](../routines/OPEN-PR.md) owns the procedure and the script's docstring owns
+modes and exit codes. It needs Python 3, Git and an authenticated `gh`.
+[Its tests](../internal/tools/routinepr/routine_pr_test.go) drive it against a disposable remote.
+
 ## Adversarial implementation reviews
 
 `prepare-adversarial-review-audits.sh` turns one tailored review brief into independent audit

@@ -15,6 +15,11 @@ The routine in claude.ai should carry this minimal prompt:
 > editing rules, PR template, and Slack format are all canonical there — this
 > routine config is only a thin bootloader and may be stale relative to the
 > markdown file.
+>
+> This routine keeps one open PR, and each run adds to it. When
+> `routines/OPEN-PR.md` adopts that PR, you may commit to and push its head
+> branch (through `scripts/routine-pr.py publish`) as well as your session
+> branch. No other branch.
 
 That's the entire bootloader. Everything else lives in the spec file.
 
@@ -101,6 +106,11 @@ Revisit after ~6 runs:
 
 ## Changelog
 
+- **v2 (2026-12-31)** — one open PR per routine. The run adopts the routine's open
+  PR before building or reading planning state, and publishes into it at close; the
+  shared procedure is [`OPEN-PR.md`](OPEN-PR.md). Unmerged sweeps were invisible to the next
+  run, so #362 and #363 re-audited the same five tasks and conflicted. The bootloader gained the
+  paragraph that allows pushing to the adopted PR's branch.
 - **v1 (2026-08-30)** — initial spec, adapted from
   `desirelines-planning/routines/nightly-task-sweep.md` v2. Changes for
   taskflow: single-repo (no install script, no `pm` history, no cross-repo

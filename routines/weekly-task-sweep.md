@@ -1,6 +1,6 @@
 ---
 name: weekly-task-sweep
-version: 1
+version: 2
 schedule: "0 10 * * 0"           # 6am EDT Sundays / 5am EST after Nov DST
 slack_channel: planning-updates
 repos:
@@ -14,7 +14,8 @@ connectors:
   - slack
 sweep_size: 5                    # tasks audited per run
 cooldown_days: 7                 # skip tasks audited more recently, unless their code moved
-last_modified: 2026-10-11
+open_pr: scripts/routine-pr.py    # one open PR per routine; each run adds to it (OPEN-PR.md)
+last_modified: 2026-12-31
 ---
 
 # Weekly Task Sweep
@@ -23,8 +24,9 @@ last_modified: 2026-10-11
 
 Every Sunday, pick up to 5 pending tasks (`next-up` or `ready-to-start`),
 re-verify them against the current state of `internal/` and `cmd/`, refresh
-frontmatter and body where the work has drifted or partially shipped, and open a
-single PR with the changes plus any cross-cutting findings.
+frontmatter and body where the work has drifted or partially shipped, and add the
+changes plus any cross-cutting findings to the routine's one open PR, opening it
+if there is none.
 
 The goal isn't aggressive cleanup — it's keeping the backlog honest without the
 user having to manually audit it. **Deference over deletion** is the operating
@@ -50,7 +52,7 @@ Allowed writes:
   - `planning/tasks/*.md` — additive body edits plus `tskflwctl` field and
     `task ac` commands
   - `planning/meta/no-op-log.md`
-  - the PR itself
+  - this routine's own PR
 
 Forbidden — no exceptions, not even a one-line fix you are certain about:
   - `internal/`, `cmd/`, any `*.go` file, `go.mod`, `justfile`
@@ -73,6 +75,13 @@ do not restore, stash, clean, or commit someone else's work. Before opening the
 PR, repeat the check: every change from this run must be under `planning/`.
 If an unexpected path appears, **STOP**, preserve the checkout, post to Slack,
 and exit without a PR. Never use a blanket revert to make the scope check pass.
+
+=== OPEN PR — before anything else ===
+
+This routine keeps one open PR, and each run adds to it. Read
+`routines/OPEN-PR.md` now and run its ADOPT step with `--routine weekly-task-sweep`.
+Every later step works on the tree ADOPT leaves you on, so you see what earlier
+runs have not merged yet.
 
 === START ===
 
@@ -268,14 +277,16 @@ pre-1.55 candidate-only contract" is useful.
     `just test` runs the race detector. If it was already red before your edits,
     say so in the PR rather than trying to fix it — that's out of scope.
 
-12. If NO task needed updating in any way (rare, but possible), do NOT open a
-    PR. Append one line to `planning/meta/no-op-log.md` (date, `task-sweep`,
+12. If NO task needed updating in any way (rare, but possible), do NOT open or
+    update a PR. Append one line to `planning/meta/no-op-log.md` (date, `task-sweep`,
     "all audited tasks verified accurate"), post the SLACK-NOOP-TEMPLATE line,
     and exit.
 
-13. Otherwise, open a PR against `main`:
+13. Otherwise, commit and run PUBLISH from `routines/OPEN-PR.md`:
     Title: "chore(planning): weekly task sweep — YYYY-MM-DD"
     Body: PR-BODY-TEMPLATE below.
+    If you adopted an open PR, follow OPEN-PR.md's "Describing a PR that holds
+    several runs" for both.
 
 14. Post to Slack #planning-updates using SLACK-MESSAGE-TEMPLATE below —
     verbatim. The PR URL MUST be wrapped in Slack's `<url|label>` angle-bracket
@@ -284,7 +295,7 @@ pre-1.55 candidate-only contract" is useful.
 
 If anything fails (lint error you can't resolve, ambiguous code, unexpected repo
 state), STOP, post a Slack message describing what happened, and exit without
-opening a PR. Partial PRs are worse than no PR.
+publishing. Partial PRs are worse than no PR.
 
 === PR-BODY-TEMPLATE ===
 
@@ -337,6 +348,7 @@ opening a PR. Partial PRs are worse than no PR.
   - The `<URL|PR #NN>` form fully delimits the link, so the TL;DR text that
     follows can never be absorbed into the URL. Do not fall back to a bare
     `:link: https://…` line.
+  - Add the OPEN-PR.md suffix after the link when the PR was updated or replaced.
   - Keep it to these four lines. If you want to surface one impactful finding
     inline, append it as a fifth line prefixed with `:mag:`.
 

@@ -1,6 +1,6 @@
 ---
 name: weekly-architecture-audit
-version: 3
+version: 4
 schedule: "30 11 * * 1"          # 7:30am EDT Mondays / 6:30am EST after Nov DST
 slack_channel: planning-updates
 repos:
@@ -22,7 +22,8 @@ lens_rotation:
     1: data-model-and-storage    # entity model, flat id-led layout, migration, OCC
     2: machine-contract          # --json envelopes, schema_version, agent ergonomics
     3: failure-and-recovery      # guard topology, atomicity, partial failure, repair
-last_modified: 2026-10-11
+open_pr: scripts/routine-pr.py    # one open PR per routine; each run adds to it (OPEN-PR.md)
+last_modified: 2026-12-31
 ---
 
 # Weekly Architecture Audit (Single-Lens Rotation)
@@ -74,7 +75,7 @@ Allowed writes:
   - additive annotations on existing `planning/tasks/*.md`
     (`audit_sources:` + one `task append` line)
   - `planning/meta/no-op-log.md`
-  - the PR itself
+  - this routine's own PR
 
 Forbidden — no exceptions, not even a one-line fix you are certain about:
   - `internal/`, `cmd/`, any `*.go` file, `go.mod`, `justfile`
@@ -97,6 +98,13 @@ do not restore, stash, clean, or commit someone else's work. Before opening the
 PR, repeat the check: every change from this run must be under `planning/`.
 If an unexpected path appears, **STOP**, preserve the checkout, post to Slack,
 and exit without a PR. Never use a blanket revert to make the scope check pass.
+
+=== OPEN PR — before anything else ===
+
+This routine keeps one open PR, and each run adds to it. Read
+`routines/OPEN-PR.md` now and run its ADOPT step with `--routine weekly-architecture-audit`.
+Every later step works on the tree ADOPT leaves you on, so you see what earlier
+runs have not merged yet.
 
 === START ===
 
@@ -131,8 +139,8 @@ and exit without a PR. Never use a blanket revert to make the scope check pass.
     `./bin/tskflwctl audit finding <audit> <code> --status "tracked by
     <task-id>"` (the destination goes INSIDE --status; the tool rejects a bare
     `tracked`). Close an audit
-    only when every finding is terminal. Then post the Slack triage line, open
-    the PR, and exit.
+    only when every finding is terminal. Validate, publish as step 15 describes,
+    post the Slack triage line, and exit.
 
 2b. Determine today's ISO week (America/New_York):
 
@@ -297,12 +305,15 @@ and exit without a PR. Never use a blanket revert to make the scope check pass.
 
 === CLOSE ===
 
-14. If zero findings AND no real divergence in the comparison, do NOT open a PR.
+14. If zero findings AND no real divergence in the comparison, do NOT open or
+    update a PR.
     Append one line to `planning/meta/no-op-log.md` (date, `arch-<lens>`,
     "clean — see <cited source>"), post the Slack no-op line, and exit. Delete
     the audit file if you created one before concluding the lens was clean.
 
-15. Otherwise, open a PR against `main`:
+15. Otherwise, commit and run PUBLISH from `routines/OPEN-PR.md`. If you adopted
+    an open PR, follow its "Describing a PR that holds several runs" for the title
+    and body. On a backpressure run, `backlog-triage` stands in for the lens.
     Title: "audit(arch-<lens>): weekly architecture — YYYY-MM-DD"
     Body: AUDIT-PR-BODY below. The PR includes the new audit file plus any
     step-11 task annotations.
@@ -314,7 +325,7 @@ and exit without a PR. Never use a blanket revert to make the scope check pass.
 
 If anything fails (build error, file write error, red lint, research
 consistently turning up paywalls), STOP, post a Slack message describing what
-happened, and exit without opening a PR. Don't push a half-finished audit.
+happened, and exit without publishing. Don't push a half-finished audit.
 
 === LENS-ROTATION ===
 
@@ -570,7 +581,9 @@ in the repo today.)
   Slack's <url|label> angle-bracket syntax; a bare URL line absorbs the
   following text into the link and breaks it.
 
-  Normal run (PR opened) — three lines:
+  Add the OPEN-PR.md suffix after the link when the PR was updated or replaced.
+
+  Normal run (PR published) — three lines:
 
   🏛 *taskflow weekly arch — <lens>:* <N> Critical · <N> High · <M> Med · <L> Low
   • <code> <one-line finding title>
