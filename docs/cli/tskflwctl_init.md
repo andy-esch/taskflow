@@ -34,28 +34,28 @@ tskflwctl init [flags]
 ### Options
 
 ```
-  -h, --help                   help for init
-      --no-link-back           pointer mode: don't add this repo to the planning repo's tracked_repos
-      --no-register            don't add a freshly initialized repo to this machine's space registry (also TSKFLW_NO_REGISTER)
-      --path string            directory to initialize (overrides TSKFLW_SPACE; conflicts with -C and --space) (default ".")
-      --planning-repo string   point this repo at an external planning repo (relative to the selected init directory, or absolute): writes a pointer config, no tree
-      --taskflow-root string   scaffold the planning tree in this subdirectory instead of the repo root (sets taskflow_root; e.g. planning)
-      --track strings          record an impl repo this planning repo tracks (repeatable; scaffold mode only)
+  -h, --help[=true|false]           help for init
+      --no-link-back[=true|false]   pointer mode: don't add this repo to the planning repo's tracked_repos
+      --no-register[=true|false]    don't add a freshly initialized repo to this machine's space registry (also TSKFLW_NO_REGISTER)
+      --path string                 directory to initialize (overrides TSKFLW_SPACE; conflicts with -C and --space) (default ".")
+      --planning-repo string        point this repo at an external planning repo (relative to the selected init directory, or absolute): writes a pointer config, no tree
+      --taskflow-root string        scaffold the planning tree in this subdirectory instead of the repo root (sets taskflow_root; e.g. planning)
+      --track strings               record an impl repo this planning repo tracks (repeatable; scaffold mode only)
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -C, --chdir string   anchor to the planning repo at this path (conflicts with --space)
-      --color string   colorize output: auto|always|never (default "auto")
-      --dry-run        preview the mutation without writing (validation still runs)
-      --json           machine-readable JSON output
-      --no-color       disable colored output (alias for --color=never)
-      --no-input       never prompt; missing required input is an error (for scripts/agents; also TSKFLW_NO_INPUT)
-      --no-pager       do not pipe long human output through a pager
-      --paginate       page long human output through $PAGER (on a TTY), even if disabled in config
-      --space string   select a registered entry point by label (also TSKFLW_SPACE; conflicts with -C)
-      --theme string   color theme name (overrides TSKFLW_THEME and [theme].name in config)
+  -C, --chdir string            anchor to the planning repo at this path (conflicts with --space)
+      --color string            colorize output: auto|always|never (default "auto")
+      --dry-run[=true|false]    preview the mutation without writing (validation still runs)
+      --json[=true|false]       machine-readable JSON output
+      --no-color[=true|false]   disable colored output (alias for --color=never)
+      --no-input[=true|false]   never prompt; missing required input is an error (for scripts/agents; also TSKFLW_NO_INPUT)
+      --no-pager[=true|false]   do not pipe long human output through a pager
+      --paginate[=true|false]   page long human output through $PAGER (on a TTY), even if disabled in config
+      --space string            select a registered entry point by label (also TSKFLW_SPACE; conflicts with -C)
+      --theme string            color theme name (overrides TSKFLW_THEME and [theme].name in config)
 ```
 
 ### SEE ALSO

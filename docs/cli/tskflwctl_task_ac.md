@@ -33,35 +33,35 @@ tskflwctl task ac <task> [flags]
 ### Options
 
 ```
-      --add text          append a new unchecked criterion with this text
-      --check indices     check the criteria at these 1-based indices (comma-separated or repeatable)
-      --defer int         mark the criterion at this 1-based index deferred (needs --reason)
-  -h, --help              help for ac
-      --list              list the acceptance criteria (the default)
-      --na int            mark the criterion at this 1-based index n/a — no longer applies (needs --reason)
-      --reason string     why the criterion is deferred/wontfix/tracked/n-a — required for those, rejected otherwise
-      --remove int        delete the criterion at this 1-based index
-      --replace int       reword the criterion at this 1-based index (needs --text)
-      --text string       the new wording for --replace
-      --to task           the destination task a --tracked criterion was handed to (resolved to its stable id)
-      --tracked int       mark the criterion at this 1-based index tracked — handed to another task (needs --reason naming it)
-      --uncheck indices   uncheck the criteria at these 1-based indices (comma-separated or repeatable)
-      --wontfix int       mark the criterion at this 1-based index wontfix (needs --reason)
+      --add text            append a new unchecked criterion with this text
+      --check indices       check the criteria at these 1-based indices (comma-separated or repeatable)
+      --defer int           mark the criterion at this 1-based index deferred (needs --reason)
+  -h, --help[=true|false]   help for ac
+      --list[=true|false]   list the acceptance criteria (the default)
+      --na int              mark the criterion at this 1-based index n/a — no longer applies (needs --reason)
+      --reason string       why the criterion is deferred/wontfix/tracked/n-a — required for those, rejected otherwise
+      --remove int          delete the criterion at this 1-based index
+      --replace int         reword the criterion at this 1-based index (needs --text)
+      --text string         the new wording for --replace
+      --to task             the destination task a --tracked criterion was handed to (resolved to its stable id)
+      --tracked int         mark the criterion at this 1-based index tracked — handed to another task (needs --reason naming it)
+      --uncheck indices     uncheck the criteria at these 1-based indices (comma-separated or repeatable)
+      --wontfix int         mark the criterion at this 1-based index wontfix (needs --reason)
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -C, --chdir string   anchor to the planning repo at this path (conflicts with --space)
-      --color string   colorize output: auto|always|never (default "auto")
-      --dry-run        preview the mutation without writing (validation still runs)
-      --json           machine-readable JSON output
-      --no-color       disable colored output (alias for --color=never)
-      --no-input       never prompt; missing required input is an error (for scripts/agents; also TSKFLW_NO_INPUT)
-      --no-pager       do not pipe long human output through a pager
-      --paginate       page long human output through $PAGER (on a TTY), even if disabled in config
-      --space string   select a registered entry point by label (also TSKFLW_SPACE; conflicts with -C)
-      --theme string   color theme name (overrides TSKFLW_THEME and [theme].name in config)
+  -C, --chdir string            anchor to the planning repo at this path (conflicts with --space)
+      --color string            colorize output: auto|always|never (default "auto")
+      --dry-run[=true|false]    preview the mutation without writing (validation still runs)
+      --json[=true|false]       machine-readable JSON output
+      --no-color[=true|false]   disable colored output (alias for --color=never)
+      --no-input[=true|false]   never prompt; missing required input is an error (for scripts/agents; also TSKFLW_NO_INPUT)
+      --no-pager[=true|false]   do not pipe long human output through a pager
+      --paginate[=true|false]   page long human output through $PAGER (on a TTY), even if disabled in config
+      --space string            select a registered entry point by label (also TSKFLW_SPACE; conflicts with -C)
+      --theme string            color theme name (overrides TSKFLW_THEME and [theme].name in config)
 ```
 
 ### SEE ALSO
