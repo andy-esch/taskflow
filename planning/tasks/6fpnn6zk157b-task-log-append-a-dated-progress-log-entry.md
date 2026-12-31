@@ -10,9 +10,9 @@ priority: medium
 autonomy_level: 3
 tags: [cli, agents, ux, dx]
 created: "2026-07-16"
-updated_at: "2026-09-20"
-audited: "2026-09-20"
-audit_sources: [2026-09-20-weekly-task-sweep]
+updated_at: "2026-12-13"
+audited: "2026-12-13"
+audit_sources: [2026-09-20-weekly-task-sweep, 2026-12-13-weekly-task-sweep]
 ---
 > ⚠️ **Spun off 2026-07-16** from
 > [structure-aware-body-mutation-and-metadata-reads](6fpfcecdymca-structure-aware-body-mutation-and-metadata-reads.md)
@@ -140,3 +140,31 @@ corpus". Counted across `planning/tasks/` at `934e1cf`:
 ## Progress Log
 
 - 2026-09-20: automated weekly sweep — feature still unbuilt, all design-note references re-verified; corpus recount inverts the shape assumption (## Progress Log 21 files vs ## Progress (date) 7), recorded as a Lean under the blocking decision.
+
+## Sweep verification (2026-12-13)
+
+Automated weekly sweep re-read this task against `internal/cli`, `internal/store`,
+`internal/domain` and the `planning/tasks/` corpus at `d541154`.
+
+**Still unbuilt — verified accurate.** `tskflwctl task --help` lists no `log` verb, and
+`task append --help` still describes a structure-blind append to the end of the body. This
+sweep hit the Objective's problem directly: appending a sweep section with `task append`
+lands it after an existing `## Progress Log`, so a progress line cannot be placed under that
+section without a hand edit.
+
+**Design-note references re-anchored (2026-12-13):** `FS.EditBody` →
+`internal/store/body.go:146` (was `:134`); `domain.Section` → `internal/domain/body.go:216`
+and `UnterminatedFence` → `:173` (verified accurate); `scanAcceptanceCheckboxes` → `:250`
+(was `:251`). Injected-clock idiom still in use: `s.now()` at
+`internal/core/dependency_operations.go:143`, `dependency_repair.go:631`, `finding.go:242`.
+
+> **Update 2026-12-13 — the corpus lean has strengthened.** Recount of section headers
+> across `planning/tasks/`: `## Progress Log` **46** files (was 21), `## Implementation
+> progress` 21 (was 19), `## Progress (YYYY-MM-DD)` 6 (was 7). Part of the `## Progress Log`
+> growth is this routine's own output, so the corpus is converging on that shape by habit;
+> the AC #1 box stays unticked for the human.
+
+**Graph note.** `6gppr2kk1thc` (compact body-mutation receipts + `task brief`) now has a hard
+`depends_on` edge on this task, so the unmade shape decision is holding downstream work.
+
+- 2026-12-13: automated weekly sweep — still unbuilt; design refs re-anchored; corpus recount (Progress Log 46 / Implementation progress 21 / dated 6) strengthens the AC #1 lean; noted 6gppr2kk1thc now depends on this.

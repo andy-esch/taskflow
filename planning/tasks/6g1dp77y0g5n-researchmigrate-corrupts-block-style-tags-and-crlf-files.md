@@ -10,9 +10,9 @@ priority: medium
 autonomy_level: 3
 tags: [tools, store]
 created: "2026-08-18"
-updated_at: "2026-09-27"
-audited: "2026-09-27"
-audit_sources: [2026-09-27-weekly-task-sweep]
+updated_at: "2026-12-13"
+audited: "2026-12-13"
+audit_sources: [2026-09-27-weekly-task-sweep, 2026-12-13-weekly-task-sweep]
 ---
 
 # researchmigrate corrupts block-style tags and CRLF files
@@ -113,3 +113,25 @@ have drifted; refs re-anchored (2026-09-27):
 ## Progress Log
 
 - 2026-09-27: automated weekly sweep — all four defects re-verified present with refs re-anchored to current line numbers; corrected the corpus count (28 → 32, all id-led) and noted that AC 5's atomic-write helper is unexported, making that criterion a fork with a real ordering against the writeFileAtomic unification task.
+
+## Sweep verification (2026-12-13)
+
+Automated weekly sweep. **All four defects still present**; no acceptance criterion is met.
+`internal/tools/researchmigrate` has had no functional commit since this task was filed (the
+only commit since 2026-09-27 is the docs merge `86e255b`, so the directory-level churn signal
+was again a false positive). Every `main.go` reference from the 2026-09-27 block is verified
+accurate (2026-12-13): `ensureFrontmatter` CRLF check `:262`, inline `wantDesc`/`wantTags`
+derivation `:274-276`, drop list `:280` (still `schema`/`id`/`created` only), `frontmatterField`
+CRLF check `:325`, `seenID` `:87`, `mintUnique` `:121`, `checkCollisions(renames)` `:138`,
+`applyPlan` `:459` (plain `os.WriteFile` + `os.Remove`).
+
+**Re-anchored:** `fixFrontmatterText` → `internal/store/fix.go:373` (was `:327`);
+`backfillMissingID` → `:344` (was `:298`); neither dedupes keys.
+
+**Corrections.** Research corpus is now **34** id-led docs (was 32; plus the `prototypes/`
+directory) — the LATENT framing is unchanged. The AC 5 fork noted last sweep still stands:
+three private `writeFileAtomic` copies remain (`internal/store/atomic.go:48`,
+`internal/config/config.go:1205`, `internal/userconfig/paths.go:71`) and
+`6g63jj1dh0sb` is still `ready-to-start`.
+
+- 2026-12-13: automated weekly sweep — all four defects re-verified present; fix.go refs re-anchored; corpus count 32 → 34; AC 5 fork against the writeFileAtomic unification unchanged.
