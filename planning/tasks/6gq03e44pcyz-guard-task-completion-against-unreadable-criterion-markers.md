@@ -107,4 +107,9 @@ criterion was checked or given a state.
 
 ## Progress log
 
+- 2026-11-08: automated weekly sweep — the 2026-10-25 section-selection repair (`67492d6`)
+  narrowed the live gap. Under a non-canonical heading a malformed marker now fails closed on
+  both `task info` and `task complete --dry-run`; only the canonical-heading case still
+  completes silently. The detector is already trusted to select a section, which makes
+  refusing a read on it a smaller step at the Policy checkpoint.
 - 2026-11-15: automated weekly sweep — first audit; reproduction re-run on `5513c3d` in a throwaway tree and extended: the real `task complete` (not just `--dry-run`) completes a task whose only criterion is `- []`, and the detector is already conservative around `[-]`/`[1]`/links.

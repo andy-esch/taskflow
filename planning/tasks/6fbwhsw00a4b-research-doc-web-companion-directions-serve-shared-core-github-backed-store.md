@@ -178,4 +178,7 @@ GitHub-browsing clause survives.
 ## Progress Log
 
 - 2026-09-06: automated weekly sweep — doc still unwritten; recorded that ADR-0003 retired the "file moves on status changes" premise and that `core.Store` is now 34 methods (+ThreadStore), not ~12.
+- 2026-11-08: automated weekly sweep — attributed the 34→31 `core.Store` change to the
+  October identity-binding refactor (including `33d6284`, `a05faad`, `84a58c9`), which folded
+  separate "selected" write methods into target-carrying signatures without losing capability.
 - 2026-11-15: automated weekly sweep — doc still unwritten (35 research docs, none covering it); corrected the method count to 31 across the four `Store` interfaces (+`ThreadStore`, now `store.go:251`), with the shallow clone preventing confirmation of the 34→31 transition.
