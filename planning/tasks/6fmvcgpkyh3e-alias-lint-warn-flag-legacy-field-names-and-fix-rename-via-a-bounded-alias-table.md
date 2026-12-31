@@ -3,16 +3,16 @@ schema: 1
 id: 6fmvcgpkyh3e
 status: ready-to-start
 epic: 26-frontmatter-schema-declared-validation-contract
-description: Flag legacy frontmatter keys (deprecated_date to deprecated_at) in lint and rename them under --fix from a frozen alias table; needs a raw-keys lint path.
+description: Flag legacy frontmatter keys (e.g. deprecated_date) in lint and rename them under --fix from a frozen alias table; needs a raw-keys lint path.
 effort: Unknown
 tier: 3
 priority: medium
 autonomy_level: 3
 tags: [lint, schema, frontmatter, core]
 created: "2026-07-10"
-updated_at: "2026-12-13"
-audited: "2026-12-13"
-audit_sources: [2026-09-20-weekly-task-sweep, 2026-12-13-weekly-task-sweep]
+updated_at: "2026-12-27"
+audited: "2026-12-27"
+audit_sources: [2026-09-20-weekly-task-sweep, 2026-12-13-weekly-task-sweep, 2026-12-20-weekly-task-sweep, 2026-12-27-weekly-task-sweep]
 ---
 # Alias lint-warn: flag legacy field names + `--fix` rename via a bounded alias table
 
@@ -165,3 +165,11 @@ nothing.
 PR as a possible missing edge; `depends_on` left untouched.
 
 - 2026-12-13: automated weekly sweep — gap re-confirmed; Service.Lint now at service.go:711 behind a dedicated ReadLintTasks port (natural raw-key seam); refs re-anchored; prose-only ADR gate flagged as a possible missing depends_on edge.
+- 2026-12-20: automated weekly sweep — gap re-confirmed. The missing `depends_on` edge needs
+  a human decision: add it with `task depend add`, or state that the "sidestep Q6" approach
+  makes the ADR gate advisory.
+- 2026-12-27: automated weekly sweep — gap re-confirmed (still no alias code); three references re-pointed; an `advisory` lint severity now exists, which changes the "sidestep Q6" reasoning; the prose gate on the schema ADR has no matching `depends_on` edge, so the graph reports this task as startable.
+  - **Gap unchanged (verified 2026-12-27):** `grep` for `fieldAliases`, `AliasFor`, `AliasIssues`, `deprecated_date` across non-test `internal/**/*.go` returns nothing.
+  - **Reference drift:** `Service.Lint` `internal/core/service.go:450` → `:711` (still works on parsed structs; no raw-key path); `Service.LintAudits` `internal/core/finding.go:330` → `:356`; `fixFrontmatterText` `internal/store/fix.go:324` → `:373` (still walks raw `key: value` lines). `KnownTaskField` is at `internal/domain/fields.go:83`.
+  - **"Severity — sidestep Q6" is partly overtaken.** Since ~2026-10-11, `domain.Issue` has an optional `Severity` with one value, `IssueAdvisory` (`internal/domain/lint.go:30-47`; `Blocking()` returns false for it). Core uses it for legacy `depends_on` migration guidance (`internal/core/service.go:1026`), and the wire contract documents `severity: "advisory"` (`internal/wire/wire.go:214`). **Lean:** an alias finding is non-blocking migration guidance, so it could ride the existing advisory tier instead of being a fixable *error*. The choice still belongs to the schema ADR (`6fkkz41cax80`, Q6), so the Severity section is left as written.
+  - **Graph vs prose:** this body says "Gated on ADR-0005" (meaning the schema-policy ADR task `6fkkz41cax80`) four times, but `depends_on` is empty. `task blockers` reports `role: candidate`, `gate: clear`, `eligible: true`, and the task appears in `task list --unblocked`. Either the edge is missing or the gate is advisory only — raised in the sweep PR, not changed here.

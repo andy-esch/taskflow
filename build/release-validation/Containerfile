@@ -1,10 +1,10 @@
-FROM golang:1.26.12-bookworm
+FROM golang:1.27.5-bookworm
 
 # Tool installation and qualification must use the pinned compiler.
 ENV GOTOOLCHAIN=local
 
 # renovate: datasource=github-releases depName=golangci/golangci-lint
-ARG GOLANGCI_LINT_VERSION=v2.13.0
+ARG GOLANGCI_LINT_VERSION=v2.14.0
 ARG GORELEASER_VERSION=v2.16.0
 ARG GOVULNCHECK_VERSION=v1.6.0
 

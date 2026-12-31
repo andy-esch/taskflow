@@ -10,9 +10,10 @@ priority: high
 autonomy_level: 2
 tags: [tui, ux, navigation, information-architecture, research, design]
 created: "2026-09-10"
-updated_at: "2026-10-18"
+updated_at: "2026-12-27"
 depends_on: [6g86c7y6hn41]
-audited: "2026-10-18"
+audited: "2026-12-27"
+audit_sources: [2026-12-20-weekly-task-sweep, 2026-12-27-weekly-task-sweep]
 ---
 # Reassess TUI navigation and information architecture at current scale
 
@@ -127,3 +128,26 @@ The single `depends_on` edge (`6g86c7y6hn41`, the one-hop focus subgraph mode) i
 `completed` with 6/6 criteria met, so nothing gates this task any more. Three
 tier-2/high TUI tasks now wait on it — `add-a-reusable-back-action-for-tui-entity-navigation`
 names it directly in `depends_on`. This is the head of the TUI navigation queue.
+
+## Sweep refresh (2026-12-27)
+
+The premise holds and the evidence still matches the code, after line drift. The TUI gained a whole authoring surface after the last audit, so the AC 1 inventory now has more to cover.
+
+**Reference drift (verified 2026-12-27).**
+
+- The `?` overlay heading is still `Keys`: `internal/tui/help.go:307` → `:308`. `internal/tui/model_test.go:1338` still asserts it.
+- The stale-result handler in "Lifecycle feedback evidence": `internal/tui/model.go:448-460` → `:480-493`. It still compares `kind`, `selectedRef()` and `listGen`, and never applies the old result's flash/editor. It now reloads for `movedMsg`/`editedMsg` and for `editorClosedMsg` only when `err == nil`. Any other result is dropped without a reload, so a committed cleanup warning still disappears.
+
+**New surfaces for the AC 1 inventory (shipped 2026-10-21..24, after the last audit).**
+
+- Staged creation for all five creatable kinds (task, epic, audit, research, Thread), owned by `creationHost` (`internal/tui/creation_host.go:20-33`) and the shared form in `internal/tui/staged_creation.go`.
+- A two-level `esc` retreat inside those forms (field editor → fields list → cancel), plus `q`-to-cancel outside text fields (`staged_creation.go:228,240`). This is another context-dependent retreat rule of the kind AC 1 and AC 4 target.
+- One metadata owner for "create" discovery in the palette and footer (`pageCreationHint` / `pageCreationAction`, `creation_host.go:13-40`), hidden on the dashboard and Atlas. This is an existing shell-owned seam that AC 5 should assess.
+- Contract doc: `docs/architecture/tui.md#epic-creation-and-shared-staging`.
+
+**Dependency state (2026-12-27).** `gate: clear`, `eligible: true`, `role: queued`, unchanged. Four tasks are now `gate: blocked` on this one alone: `add-a-reusable-back-action-for-tui-entity-navigation`, `define-consistent-action-targets-for-structured-tui-detail-selections`, `make-alternate-tui-views-and-thread-identity-discoverable` and `refresh-the-threads-demo-after-the-tui-navigation-redesign`. It has sat eligible and unstarted since at least 2026-10-18.
+
+## Progress Log
+
+- 2026-12-20: automated weekly sweep — first flagged staged creation as new AC 1 inventory (`d3b53ff`, `68b29a1`, `7300ef1`, `f3979b0`, `02608ca`; host contracts in `0962cfb`); its result-feedback paths also widen the "consequential mutation feedback" design note.
+- 2026-12-27: automated weekly sweep — premise and evidence re-verified with line drift; staged-creation forms and their retreat/discovery seams added as AC 1/AC 5 inventory inputs; still the sole blocker of four tier-2 TUI tasks.

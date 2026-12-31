@@ -11,9 +11,9 @@ autonomy_level: 3
 tags: [tui, navigation, ux, threads]
 created: "2026-09-08"
 depends_on: [6g6dw5js81f3, 6g8vxcnezktm]
-updated_at: "2026-10-18"
-audit_sources: [2026-10-18-weekly-task-sweep]
-audited: "2026-10-18"
+updated_at: "2026-12-27"
+audit_sources: [2026-10-18-weekly-task-sweep, 2026-12-20-weekly-task-sweep, 2026-12-27-weekly-task-sweep]
+audited: "2026-12-27"
 ---
 
 # Add a reusable Back action for TUI entity navigation
@@ -100,3 +100,24 @@ The prose does not mention it: Sequencing discusses only the prototype. Not a
 wrong edge (the reassessment's own AC 7 explicitly re-scopes "existing Back,
 structured-target, and alternate-view tasks", so the edge is sound) — just a
 Sequencing section that predates the edge and no longer tells the whole story.
+
+## Sweep refresh (2026-12-27)
+
+The Back action is still unbuilt; the 2026-10-18 framing (restore machinery exists under `ctrl+o`, and the missing piece is a discoverable, shared Back action) still holds. Citations re-pointed below. One new retreat surface has shipped since then and is in scope for AC 3 and AC 5.
+
+**Reference drift (verified 2026-12-27).**
+
+- `detailNavigationRestore{kind, key, view, selection, context}`: still `internal/tui/nav.go:32-38`.
+- `navStack` / `pendingDetailNavigation`: `internal/tui/model.go:102-103` → `:103-104`.
+- `JumpBack`: `internal/tui/keys.go:36,80` → `:37,82`. Still bound only to `ctrl+o`, still described as the "vim jumplist".
+- Footer breadcrumb: `internal/tui/view.go:523-524` → `:545-546`. It still renders `↩ ctrl+o <label> (n)`, a breadcrumb rather than a named Back affordance.
+- Shell ownership of history: only `internal/tui/nav.go:210` (the `openDetailSelection` comment) still says this. The old `:253` citation now points at `pushLoc`, which does not use the word "shell". The AC 2 premise still holds in code; one of its two citations has gone.
+
+**New retreat surface: staged creation forms (shipped 2026-10-21..24).** Task, epic, audit, research and Thread creation now run through `creationHost` (`internal/tui/creation_host.go`) and the shared staged form (`internal/tui/staged_creation.go`). The form has a two-level `esc`: from a field editor, `esc` returns to the fields list (`:228`); from the fields list, `esc` cancels creation (`:240`). `q` also cancels when the cursor is not on a text field. AC 3's compatibility rule and AC 5's "intentionally different local retreat" record should cover this surface, which did not exist when the ACs were written. Documented at `docs/architecture/tui.md#epic-creation-and-shared-staging`.
+
+**Dependency state (2026-12-27).** Unchanged: `gate: blocked`, `eligible: false`, `role: queued`. The sole blocker is still `6g8vxcnezktm` (reassess TUI navigation, `next-up`, not started).
+
+## Progress Log
+
+- 2026-12-20: automated weekly sweep — still unbuilt, still gated by the navigation reassessment; citations re-anchored (superseded by the 2026-12-27 block above).
+- 2026-12-27: automated weekly sweep — still unbuilt; line drift re-pointed in nav/model/keys/view; the new staged-creation `esc`/`q` retreat surface flagged for AC 3/AC 5; still blocked only on the navigation reassessment.

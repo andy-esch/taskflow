@@ -30,9 +30,9 @@ jobs:
         id: go
         uses: actions/setup-go@v7
         with:
-          go-version: "1.26"
+          go-version: "1.27"
           # Without this, setup-go keeps the runner image's PREINSTALLED Go when it
-          # satisfies the "1.26" range, instead of fetching the newest patch. That
+          # satisfies the "1.27" range, instead of fetching the newest patch. That
           # silently pins CI to a stale patch release — which govulncheck then reports
           # as stdlib vulnerabilities (GO-2026-6218/6088/5942/4970, all fixed in
           # 1.26.5/1.26.6, while the image still shipped 1.26.4). Tracking the latest
@@ -67,7 +67,7 @@ jobs:
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@v9
         with:
-          version: v2.13
+          version: v2.14
 
       - name: Cache govulncheck
         id: cache-govulncheck
@@ -101,7 +101,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v7
         with:
-          go-version: "1.26"
+          go-version: "1.27"
           check-latest: true
           cache-dependency-path: go.sum
 

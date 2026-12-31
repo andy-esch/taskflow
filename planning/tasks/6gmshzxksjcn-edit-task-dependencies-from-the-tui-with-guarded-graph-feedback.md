@@ -109,4 +109,9 @@ No acceptance criterion was ticked: none is met, and no implementation exists.
 
 ## Progress Log
 
+- 2026-10-25: automated weekly sweep — for the AC 3 gap described above, an
+  `AddSelectedTaskDependencies` / `RemoveSelectedTaskDependencies` pair would join core's
+  existing selected-identity family (`SetSelectedTaskFields`, `MoveSelectedTask`,
+  `DeferSelectedTask`, `SetSelectedEpicFields`, `MoveSelectedEpic`, `MoveSelectedAudit`,
+  `NewTaskForSelectedEpic`). It would export the existing planner, not add graph logic.
 - 2026-11-22: automated weekly sweep — first audit; all four cited paths verified; the `6gmshzw7we0m` prerequisite is completed so the gate is now `clear` and this task is eligible (with four siblings); TUI confirmed read-only on dependencies; flagged that AC 3 needs an exported selected-identity entry point since `planSelectedDependencyEdges` is unexported and both public methods still take human refs.

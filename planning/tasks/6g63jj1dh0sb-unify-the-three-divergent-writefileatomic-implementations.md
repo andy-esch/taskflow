@@ -139,6 +139,10 @@ No acceptance criterion was ticked: none is demonstrably met.
 ## Progress Log
 
 - 2026-09-06: automated weekly sweep — all cited paths/lines re-verified against HEAD; flagged that AC 3 covers ~14 store call sites, not the 5 enumerated.
+- 2026-11-08: automated weekly sweep — audit
+  `6gv0qm4src7v-2026-11-06-concurrency-and-atomicity` found the store writer correct for its
+  own contract and names this task as the tracker for replacing a symlink rather than its
+  target, so AC 4 is independently confirmed as the live half.
 
 ## Sweep verification (2026-11-22)
 
