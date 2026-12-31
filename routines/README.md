@@ -24,7 +24,8 @@ only needs to be touched if you rename a file or change the bootloader contract.
 
 Each routine gets a spec file `routines/<name>.md` — frontmatter (schedule,
 rotation, channel, version) plus the full prompt the bootloader will execute.
-This is the only file the agent reads at run time, so it stays lean.
+The agent reads this and the shared [`OPEN-PR.md`](OPEN-PR.md) at run time, so both
+stay lean.
 
 Human-maintainer content the agent never executes — the bootloader prompt,
 operational notes, tuning knobs, open design questions, and the changelog —
@@ -60,7 +61,7 @@ things and creates one hazard:
   one's.
 - **No separate planning repo.** The audit file, the code it audits, and the
   tasks it cross-references are all in the same working tree, so there is one
-  PR per run instead of a planning PR referencing another repo's SHAs.
+  PR instead of a planning PR referencing another repo's SHAs.
 - **⚠ Propose-only is a behavioural rule here, not a structural one.** In
   desirelines the agent physically cannot write to the code it audits. Here it
   can. Every spec therefore opens with a SCOPE block stating one rule —
@@ -106,12 +107,29 @@ Full authoring guidance is self-describing: `tskflwctl schema`,
 
 | File | Schedule | Purpose |
 |------|----------|---------|
-| [weekly-task-sweep.md](weekly-task-sweep.md) | 6am EDT Sundays | Re-verify 5 pending tasks against current code and the dependency graph; refresh frontmatter/body additively; open a PR with cross-cutting findings. |
+| [weekly-task-sweep.md](weekly-task-sweep.md) | 6am EDT Sundays | Re-verify 5 pending tasks against current code and the dependency graph; refresh frontmatter/body additively; add them and cross-cutting findings to the routine's PR. |
 | [code-quality-audit.md](code-quality-audit.md) | 6am EDT Tuesdays + Fridays | Targeted code audit through one of six rotating **lenses** (correctness · concurrency · contract · test-rigour · adapter-hygiene · simplification). Signal + adjacency + random file picks. Output: `planning/audits/<id>-YYYY-MM-DD-<lens>.md` + PR. |
 | [weekly-architecture-audit.md](weekly-architecture-audit.md) | 7:30am EDT Mondays | Single-lens architectural review per week, rotating on ISO week mod 4 (hexagonal-boundaries / data-model-and-storage / machine-contract / failure-and-recovery). ADR-reconciling, research-mandatory with citations. Output: `planning/audits/<id>-YYYY-MM-DD-arch-<lens>.md` + PR. |
 
 Schedules are deliberately spread across three different days so no two routines
 share a usage window.
+
+## One open PR per routine
+
+If a routine's previous PR is still open, the next run updates it instead of opening
+another. [`OPEN-PR.md`](OPEN-PR.md) is the procedure the agent follows;
+[`scripts/routine-pr.py`](../scripts/routine-pr.py) does the git and GitHub work. It is
+the same script `desirelines-planning` uses, so carry fixes across to both.
+
+- The PR is found by its `routine:<name>` label. **Remove the label to detach a PR**;
+  add it to a PR to have the next run adopt it.
+- The branch is never rebased, reset or force-pushed, so commits you push by hand stay.
+- Merge or close the PR whenever you like. The next run then starts from `main`.
+- There is no cap on runs per PR. `adopt --max-runs N` exists if one is ever wanted.
+
+To look without changing anything:
+`python3 scripts/routine-pr.py adopt --routine weekly-task-sweep --dry-run`, or
+`python3 scripts/routine-pr.py status --state all`.
 
 ## Shared conventions
 
@@ -119,7 +137,7 @@ share a usage window.
   first. At **10 or more** open audits they stop authoring and spend the run
   triaging the oldest three instead. An audit nobody reads costs a run, adds a
   file, and re-finds what an earlier audit already found.
-- **No-op log.** A run that finds nothing does *not* open a PR. It appends one
+- **No-op log.** A run that finds nothing does *not* open or update a PR. It appends one
   line to [`planning/meta/no-op-log.md`](../planning/meta/no-op-log.md) and posts
   the clean-run Slack line. "I found nothing" is a real result.
 - **Fail loudly.** Any failure the agent can't resolve — build error, red lint,

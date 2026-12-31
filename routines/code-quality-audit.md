@@ -1,6 +1,6 @@
 ---
 name: code-quality-audit
-version: 3
+version: 4
 schedule: "0 10 * * 2,5"         # 6am EDT Tuesdays + Fridays; lens picked by rotation index
 slack_channel: planning-updates
 repos:
@@ -20,7 +20,8 @@ lens_rotation:                   # index = (ISO week * 2 + slot) mod 6; slot 0 =
   4: adapter-hygiene
   5: simplification
 max_open_audits: 10              # backpressure: at or above this, triage instead of authoring
-last_modified: 2026-10-11
+open_pr: scripts/routine-pr.py    # one open PR per routine; each run adds to it (OPEN-PR.md)
+last_modified: 2026-12-31
 ---
 
 # Code Quality Audit (Twice-Weekly Lens Rotation)
@@ -36,8 +37,9 @@ codebase are cross-file (a guard in `store` protecting an invariant defined in
 
 The agent picks ~4–5 files via signal (churn × blast radius), adjacency, and one
 random pick, all constrained to the lens's surface; surfaces
-severity/effort/urgency-ranked findings; cross-references open tasks; and opens a
-PR. The human triages what enters the backlog.
+severity/effort/urgency-ranked findings; cross-references open tasks; and adds
+the audit to the routine's one open PR, opening it if there is none. The human
+triages what enters the backlog.
 
 This is deliberately distinct from `weekly-architecture-audit`, which asks
 "is the system shaped right?" This one asks "is this code right?"
@@ -63,7 +65,7 @@ Allowed writes:
   - additive annotations on existing `planning/tasks/*.md`
     (`audit_sources:` + one `task append` line)
   - `planning/meta/no-op-log.md`
-  - the PR itself
+  - this routine's own PR
 
 Forbidden — no exceptions, not even a one-line fix you are certain about:
   - `internal/`, `cmd/`, any `*.go` file, `go.mod`, `justfile`
@@ -86,6 +88,13 @@ do not restore, stash, clean, or commit someone else's work. Before opening the
 PR, repeat the check: every change from this run must be under `planning/`.
 If an unexpected path appears, **STOP**, preserve the checkout, post to Slack,
 and exit without a PR. Never use a blanket revert to make the scope check pass.
+
+=== OPEN PR — before anything else ===
+
+This routine keeps one open PR, and each run adds to it. Read
+`routines/OPEN-PR.md` now and run its ADOPT step with `--routine code-quality-audit`.
+Every later step works on the tree ADOPT leaves you on, so you see what earlier
+runs have not merged yet.
 
 === START ===
 
@@ -336,14 +345,16 @@ and exit without a PR. Never use a blanket revert to make the scope check pass.
 === CLOSE ===
 
 14. If the audit found zero findings AND external research yielded nothing
-    noteworthy, do NOT open a PR. Append one line to
+    noteworthy, do NOT open or update a PR. Append one line to
     `planning/meta/no-op-log.md` — date, lens, "clean" — and post the
     SLACK clean-run line. Exit.
 
     Do not leave an empty audit file behind: delete it if you created one before
     concluding the lens was clean.
 
-15. Otherwise, open a PR against `main`:
+15. Otherwise, commit and run PUBLISH from `routines/OPEN-PR.md`. If you adopted
+    an open PR, follow its "Describing a PR that holds several runs" for the title
+    and body. On a backpressure run, `backlog-triage` stands in for the lens.
     Title: "audit(<lens-slug>): code quality — YYYY-MM-DD"
     Body: AUDIT-PR-BODY below. The PR includes the new audit file plus any
     step-10 task annotations.
@@ -354,7 +365,7 @@ and exit without a PR. Never use a blanket revert to make the scope check pass.
     it.
 
 If anything fails (build error, file write error, unexpected repo state), STOP,
-post a Slack message describing what happened, and exit without opening a PR.
+post a Slack message describing what happened, and exit without publishing.
 Don't push a half-finished audit.
 
 === LENS-ROTATION ===
@@ -617,7 +628,9 @@ in the tree today.)
   bare URL on its own line gets auto-linked and Slack pulls the following text
   into the link target, producing a broken link.
 
-  Normal run (PR opened):
+  Add the OPEN-PR.md suffix after the link when the PR was updated or replaced.
+
+  Normal run (PR published):
 
   📋 *taskflow code quality — <lens>:* <N> Critical · <N> High · <M> Med · <L> Low
   • <code> <one-line finding title>

@@ -12,6 +12,11 @@ spec (`weekly-architecture-audit.md`) stays lean in agent context.
 > lens rotation, lens scopes, ADR reconciliation rules, audit-file template, and
 > Slack format are all canonical there — this routine config is only a thin
 > bootloader and may be stale relative to the markdown file.
+>
+> This routine keeps one open PR, and each run adds to it. When
+> `routines/OPEN-PR.md` adopts that PR, you may commit to and push its head
+> branch (through `scripts/routine-pr.py publish`) as well as your session
+> branch. No other branch.
 
 That's the entire bootloader.
 
@@ -112,6 +117,11 @@ Revisit after ~4 cycles (each lens has run once):
 
 ## Changelog
 
+- **v4 (2026-12-31)** — one open PR per routine. The run adopts the routine's open
+  PR before building or reading planning state, and publishes into it at close; the
+  shared procedure is [`OPEN-PR.md`](OPEN-PR.md). Backpressure also counts audits still waiting
+  in that PR. The bootloader gained the
+  paragraph that allows pushing to the adopted PR's branch.
 - **v3 (2026-09-20)** — findings are created through `audit finding new`, which
   allocates the audit-local code and writes the canonical finding plus optional
   managed candidate row atomically. `audit append` is retained only for
