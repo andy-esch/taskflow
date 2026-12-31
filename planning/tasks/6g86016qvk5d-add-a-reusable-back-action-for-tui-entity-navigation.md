@@ -11,9 +11,9 @@ autonomy_level: 3
 tags: [tui, navigation, ux, threads]
 created: "2026-09-08"
 depends_on: [6g6dw5js81f3, 6g8vxcnezktm]
-updated_at: "2026-10-18"
-audit_sources: [2026-10-18-weekly-task-sweep]
-audited: "2026-10-18"
+updated_at: "2026-12-20"
+audit_sources: [2026-10-18-weekly-task-sweep, 2026-12-20-weekly-task-sweep]
+audited: "2026-12-20"
 ---
 
 # Add a reusable Back action for TUI entity navigation
@@ -100,3 +100,26 @@ The prose does not mention it: Sequencing discusses only the prototype. Not a
 wrong edge (the reassessment's own AC 7 explicitly re-scopes "existing Back,
 structured-target, and alternate-view tasks", so the edge is sound) — just a
 Sequencing section that predates the edge and no longer tells the whole story.
+
+## Sweep refresh (2026-12-20)
+
+2026-12-20: automated weekly sweep — still unbuilt and still gated by the navigation reassessment; behaviour unchanged, four line refs in the 2026-10-18 notes drifted.
+
+> **Update 2026-12-20** to the 2026-10-18 refresh: the cited behaviour is unchanged,
+> but its locations moved with the 2026-10-22..24 staged-creation work in
+> `internal/tui/`:
+>
+> - `JumpBack` / `ctrl+o` is now `internal/tui/keys.go:37,82` (was :36,80), still
+>   described as the vim jumplist.
+> - `navStack` and `pendingDetailNavigation` are now `internal/tui/model.go:103-104`
+>   (was :102-103).
+> - The `↩ ctrl+o …` breadcrumb is now `internal/tui/view.go:545-546` (was :523-524);
+>   still a breadcrumb, not a Back affordance, so AC 3's compatibility rule is still
+>   unwritten.
+> - `detailNavigationRestore` is still at `internal/tui/nav.go:32`, and
+>   `openDetailSelection` (`internal/tui/nav.go:208-211`) still states the shell
+>   "retains ownership of history" — AC 2's premise holds.
+
+**Dependency state (2026-12-20).** `gate: blocked`, `eligible: false`, `role: queued`.
+Sole blocker remains `reassess-tui-navigation-and-information-architecture-at-current-scale`
+(`next-up`, not started). No downstream tasks.

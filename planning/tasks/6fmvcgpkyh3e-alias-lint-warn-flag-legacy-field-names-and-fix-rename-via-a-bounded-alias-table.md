@@ -10,9 +10,9 @@ priority: medium
 autonomy_level: 3
 tags: [lint, schema, frontmatter, core]
 created: "2026-07-10"
-updated_at: "2026-12-13"
-audited: "2026-12-13"
-audit_sources: [2026-09-20-weekly-task-sweep, 2026-12-13-weekly-task-sweep]
+updated_at: "2026-12-20"
+audited: "2026-12-20"
+audit_sources: [2026-09-20-weekly-task-sweep, 2026-12-13-weekly-task-sweep, 2026-12-20-weekly-task-sweep]
 ---
 # Alias lint-warn: flag legacy field names + `--fix` rename via a bounded alias table
 
@@ -165,3 +165,6 @@ nothing.
 PR as a possible missing edge; `depends_on` left untouched.
 
 - 2026-12-13: automated weekly sweep — gap re-confirmed; Service.Lint now at service.go:711 behind a dedicated ReadLintTasks port (natural raw-key seam); refs re-anchored; prose-only ADR gate flagged as a possible missing depends_on edge.
+- 2026-12-20: automated weekly sweep — gap re-confirmed. The missing `depends_on` edge needs
+  a human decision: add it with `task depend add`, or state that the "sidestep Q6" approach
+  makes the ADR gate advisory.

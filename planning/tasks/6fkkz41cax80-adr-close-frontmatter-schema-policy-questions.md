@@ -10,10 +10,10 @@ priority: medium
 autonomy_level: 3
 tags: [validation, schema, adr]
 created: "2026-07-07"
-updated_at: "2026-12-13"
+updated_at: "2026-12-20"
 started_at: "2026-08-23"
-audit_sources: [2026-09-07-arch-data-model-and-storage, 2026-09-20-weekly-task-sweep, 2026-10-12-arch-machine-contract, 2026-12-13-weekly-task-sweep]
-audited: "2026-12-13"
+audit_sources: [2026-09-07-arch-data-model-and-storage, 2026-09-20-weekly-task-sweep, 2026-10-12-arch-machine-contract, 2026-12-13-weekly-task-sweep, 2026-12-20-weekly-task-sweep]
+audited: "2026-12-20"
 ---
 # ADR — declared frontmatter-schema contract: close the policy questions
 
@@ -387,3 +387,7 @@ task `6fmvcgpkyh3e` is gated on it in prose only (no edge); surfaced in the swee
 left untouched.
 
 - 2026-12-13: automated weekly sweep — survey untouched; ADR 0009 lean still holds; re-anchored three drifted prior-art line refs; noted two hard dependents now wait on this ADR.
+- 2026-12-20: automated weekly sweep — Q7: the "globally unique" claim is gone from
+  `docs/ARCHITECTURE.md` and the guides under `docs/architecture/`, but the user-facing
+  diagnostic still makes it (`internal/core/lint_source.go:25`). The per-kind vs space-wide
+  decision is still open, with one misleading surface rather than two.

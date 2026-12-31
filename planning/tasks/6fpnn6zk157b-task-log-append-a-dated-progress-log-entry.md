@@ -10,9 +10,9 @@ priority: medium
 autonomy_level: 3
 tags: [cli, agents, ux, dx]
 created: "2026-07-16"
-updated_at: "2026-12-13"
-audited: "2026-12-13"
-audit_sources: [2026-09-20-weekly-task-sweep, 2026-12-13-weekly-task-sweep]
+updated_at: "2026-12-20"
+audited: "2026-12-20"
+audit_sources: [2026-09-20-weekly-task-sweep, 2026-12-13-weekly-task-sweep, 2026-12-20-weekly-task-sweep]
 ---
 > ⚠️ **Spun off 2026-07-16** from
 > [structure-aware-body-mutation-and-metadata-reads](6fpfcecdymca-structure-aware-body-mutation-and-metadata-reads.md)
@@ -168,3 +168,5 @@ and `UnterminatedFence` → `:173` (verified accurate); `scanAcceptanceCheckboxe
 `depends_on` edge on this task, so the unmade shape decision is holding downstream work.
 
 - 2026-12-13: automated weekly sweep — still unbuilt; design refs re-anchored; corpus recount (Progress Log 46 / Implementation progress 21 / dated 6) strengthens the AC #1 lean; noted 6gppr2kk1thc now depends on this.
+- 2026-12-20: automated weekly sweep — `FS.EditBody` now takes a `core.TaskMutationTarget`
+  rather than a slug; that is the identity-pinned write target `task log` must use.
